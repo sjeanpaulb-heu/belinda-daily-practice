@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<title>Belinda Daily Practice</title>
+<style>
+/* Layout idea: one column like a job-ad clipping. Black ink, yellow highlighter on the forms to fix, cobalt for actions. */
+:root{--paper:#f3f4f0;--card:#ffffff;--ink:#15171c;--muted:#565b66;--blue:#1b3db8;--blue-soft:#e6ebfb;--marker:#ffe45e;--line:#d4d6dc;--ok:#14633c;--ok-bg:#e2f3e8;--bad:#a4281c;--bad-bg:#fbe7e4;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:1.55rem;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.4rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.08rem;font-weight:700}
+p{margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:10}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.top{background:var(--ink);color:#fff;padding:20px 0 18px}
+.top .kicker{color:#c9ccd6}
+.top h1 span{background:linear-gradient(transparent 55%,rgba(255,228,94,.55) 55%)}
+.goal{margin-top:10px;display:grid;gap:4px;max-width:60ch}
+.goal strong{color:var(--marker)}
+.top details.fr{background:#23262e;border-color:#3a3e49;color:#e7e8ee}
+.top details.fr summary{color:#fff}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+nav.tabs{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:.93rem;padding:9px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:#fff}
+main{padding:20px 0 40px}
+main:focus{outline:none}
+.stack{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.dayhead{display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:.74rem;border:1px solid var(--ink);border-radius:999px;padding:2px 9px;white-space:nowrap;background:var(--card)}
+.chip.up{background:var(--marker)}
+.chip.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.chip.todo{border-color:var(--line);color:var(--muted)}
+.why{border:1.5px dashed var(--ink);border-radius:10px;padding:12px 14px;display:grid;gap:8px;background:var(--card)}
+.why .label{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+.act{display:grid;gap:12px}
+.acthead{display:flex;align-items:center;gap:10px}
+.num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--mono);font-weight:700;display:grid;place-items:center;font-size:.95rem}
+.acthead h3{flex:1}
+.time{font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.todo-line{background:var(--blue-soft);border-radius:8px;padding:9px 12px;font-size:.96rem}
+.small{font-size:.86rem;color:var(--muted)}
+.synth{font-family:var(--mono);font-size:.74rem;color:var(--muted);border-left:3px solid var(--marker);padding-left:8px}
+details.fr{border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:#fafaf7;font-size:.93rem}
+details.fr summary,details.more summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:32px;display:flex;align-items:center;list-style:none}
+details.fr summary::before,details.more summary::before{content:"+";font-family:var(--mono);margin-right:8px}
+details[open].fr summary::before,details[open].more summary::before{content:"-"}
+details.fr summary::-webkit-details-marker,details.more summary::-webkit-details-marker{display:none}
+details.fr > :not(summary){margin:4px 0 6px}
+details.more{font-size:.95rem}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.phrase{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.phrase .en{font-weight:600;flex:1 1 220px}
+.tag{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.say{display:inline-flex;gap:6px}
+.btn,.mini{font:inherit;cursor:pointer;border-radius:8px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:600}
+.btn{padding:10px 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn[aria-disabled="true"]{opacity:.55}
+.mini{padding:6px 12px;min-height:36px;font-size:.86rem}
+.btn:hover,.mini:hover{box-shadow:0 0 0 3px var(--blue-soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tick{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:.92rem}
+input[type="checkbox"],input[type="radio"]{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.rec{border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;display:grid;gap:8px}
+.rectitle{font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.q{display:grid;gap:8px}
+.q .qt{font-weight:600}
+.opts{display:grid;gap:4px}
+.opts label{display:flex;gap:10px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:8px;min-height:44px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.fb{font-size:.93rem;border-radius:8px;padding:0}
+.fb.ok{background:var(--ok-bg);color:var(--ok);padding:8px 12px;font-weight:600}
+.fb.no{background:var(--bad-bg);color:var(--bad);padding:8px 12px;font-weight:600}
+.fb.info{background:var(--blue-soft);padding:8px 12px}
+.fb .plain{font-weight:400;color:var(--ink);display:block;margin-top:4px}
+mark{background:linear-gradient(transparent 45%,var(--marker) 45%);color:inherit;padding:0 2px}
+.gap{display:inline-block;min-width:64px;border-bottom:2px solid var(--ink);margin:0 3px}
+.lineref{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.linetxt{font-size:1.06rem;font-weight:600}
+.dict input[type="text"],textarea,select,input[type="text"]{font:inherit;width:100%;border:1.5px solid var(--ink);border-radius:8px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:44px}
+textarea{min-height:92px;resize:vertical}
+.pair{display:grid;grid-template-columns:minmax(110px,1fr) minmax(150px,1.3fr) 34px;gap:8px;align-items:center}
+.pair .a{font-weight:600}
+.pair .kind{font-family:var(--mono);font-size:.72rem;color:var(--muted);display:block;font-weight:400}
+.pair .res{font-weight:700;text-align:center}
+.pair .res.ok{color:var(--ok)}
+.pair .res.no{color:var(--bad)}
+.rate{border:0;border-top:1px dashed var(--line);margin:0;padding:10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rate legend{float:left;font-size:.9rem;font-weight:600;margin-right:6px;padding:0}
+.rate label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;min-height:38px;cursor:pointer;font-size:.9rem}
+.rate label:has(input:checked){border-color:var(--ink);background:var(--marker);font-weight:700}
+.finish{border:2px solid var(--ink)}
+.result{background:var(--blue-soft);border-radius:10px;padding:12px 14px;display:grid;gap:6px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:2px}
+.tile .big{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums}
+.tile .lab{font-size:.84rem;color:var(--muted)}
+.bank{display:grid;gap:10px}
+.bankcard{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.bankno{font-family:var(--mono);font-weight:700;font-size:1.3rem;border-right:1.5px dashed var(--ink);padding-right:10px}
+.bankcard .body{display:grid;gap:6px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+ol.rules{margin:0;padding-left:22px;display:grid;gap:8px}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:6px}
+.banner{background:var(--marker);border-radius:10px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.out{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:12px}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;font-size:.84rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:480px){body{font-size:16px}.tiles{grid-template-columns:1fr}.pair{grid-template-columns:1fr 34px}.pair .a{grid-column:1 / -1}.card{padding:14px}.bankcard{grid-template-columns:40px 1fr}}
+@media print{body{background:#fff;font-size:11.5pt}nav.tabs,.btn,.mini,.rate,.skip,.say,.banner,.out,.noprint{display:none!important}.top{background:#fff;color:#000;padding:0 0 8px;border-bottom:2px solid #000}.top .kicker,.goal strong{color:#000}.top details.fr{background:#fff;color:#000}.card{border:1px solid #999;break-inside:avoid;padding:10px}.wrap{max-width:none;padding:0}main{padding:10px 0}a{color:#000}}
+</style>
+</head>
+<body id="artifacts-component-root-html">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<p class="kicker" id="hdrKicker">Fluency Blocks · Daily practice</p>
+<h1><span id="hdrName">Belinda</span>, your 20 minutes a day</h1>
+<div class="goal" id="hdrGoal"></div>
+</div>
+</header>
+<nav class="tabs" aria-label="Sections of the page">
+<div class="wrap">
+<a href="#today" data-tab="today">Today</a>
+<a href="#days" data-tab="days">12 days</a>
+<a href="#progress" data-tab="progress">Progress</a>
+<a href="#adapts" data-tab="adapts">How this adapts</a>
+<a href="#version" data-tab="version">Version and changes</a>
+</div>
+</nav>
+<main id="main" tabindex="-1">
+<div class="wrap">
+<noscript><p class="card">This page needs JavaScript. Please open it in Chrome, Edge, Safari or Firefox.</p></noscript>
+<div id="view" class="stack"></div>
+</div>
+</main>
+<footer>
+<div class="wrap" id="foot"></div>
+</footer>
+<script>
+/* =====================================================================
+   DATA BLOCK. STEPHEN EDITS HERE. Everything the learner reads is below.
+   - meta: version, date, changelog, email, voice.
+   - profile: goal lines for the header.
+   - side: the small optional extra (her series). Not rated, not counted.
+   - recordings: only verified pages. "lines" holds the short excerpts used.
+     n = line number in the page transcript (speaker turn), or sentence
+     number for a talk by one speaker. total = number of lines or sentences.
+   - mistakes: the forms recorded in class, with drill items.
+   - days: add a new day by copying one block. drill = "mistakeId:itemIndex".
+   Never add a URL, a quote or a time code that is not verified.
+   After an edit: change meta.version and meta.date, add a changelog line.
+   Progress is saved in the learner's browser under meta.storageKey.
+
+   TEACHER NOTES (in the code only, never shown to the learner):
+   - "A request from your boss" (British Council A1), VOA, ELLLO, Tandem,
+     Audacity: named on the Welcome cahier, no URL in the source. Not linked.
+   - No mp3 link and no time code exists in the source. Line numbers were
+     counted from the transcripts in the source file.
+   - Recorded mistakes: the source gives the correct forms only. Wrong options
+     in Section 6 are typical errors. For "German" the kind of mistake is
+     not in the source: the drill covers capital letter and German / Germany.
+   - Sector, target country and series name are not in the source: every
+     phrase leaves a gap (...) or says "another African country".
+   - Synthetic voice set to British English to match the human recordings.
+     The learner can switch to American.
+   ===================================================================== */
+const DATA = {
+meta:{
+  student:"Belinda",
+  storageKey:"fb_belinda_daily_v3",
+  version:"3.0",
+  date:"6 Dec 2026",
+  email:"stephen.b.lecercledeslangues@gmail.com",
+  voice:"en-GB",
+  footer:"Fluency Blocks · Stephen J. Blackman · Human recordings: British Council LearnEnglish, opened on their own pages. Phrases and dictation: your device's synthetic voice, not a recording.",
+  changelog:[
+    {v:"3.0",date:"6 Dec 2026",items:[
+      "Your goal is corrected: English for work, to move to another African country.",
+      "All 12 days are rewritten around work: job ads, applying, CV and cover email, introducing yourself, the interview, phone calls, meetings, small talk, asking for clarification.",
+      "Your series is now a small optional extra at the end of each day.",
+      "Recordings: 8 British Council recordings in the days (5 at A2, 3 at B1) and 1 optional recording for the series extra.",
+      "The days changed, so your progress starts again at Day 1."
+    ]},
+    {v:"2.0",date:"4 Dec 2026",items:[
+      "The Welcome Class cahier becomes a daily practice page: 12 days, 7 sections, about 20 minutes.",
+      "My mistakes drill built from the 8 forms recorded in class.",
+      "Easy, right or hard ratings and error counts choose the next day."
+    ]},
+    {v:"1.0",date:"Welcome class",items:[
+      "Welcome Class cahier: goals, method, speaking blocks, action plan."
+    ]}
+  ]
+},
+profile:{
+  level:"A2+",
+  goal:"English for work. You want to work in another African country, and many jobs in Africa require English.",
+  plan:"Each day is one step on your road to a job: the ad, the application, the interview, the first weeks at work.",
+  goalFr:"Votre objectif : l'anglais pour le travail. Vous souhaitez travailler dans un autre pays africain, et beaucoup d'emplois en Afrique exigent l'anglais. Chaque jour est une étape de votre parcours vers un emploi : l'offre, la candidature, l'entretien, les premières semaines au travail.",
+  nextClass:"12 Dec"
+},
+side:{
+  title:"Small extra (optional): your series",
+  text:"When you have time: 10 minutes of a series you already know, in English, with English subtitles. Start with a series you know, because new American series are hard to follow at first. It also gives you something to talk about with colleagues.",
+  fr:"Quand vous avez le temps : 10 minutes d'une série que vous connaissez déjà, en anglais, avec les sous-titres anglais. Commencez par une série connue, car les nouvelles séries américaines sont difficiles à suivre au début. Cela vous donne aussi un sujet de conversation avec des collègues. C'est facultatif : rien n'est noté ici.",
+  rec:"series",
+  recNote:"To talk about a series with colleagues, you can also listen to this recording:"
+},
+recordings:{
+  briefing:{title:"A morning briefing",level:"A2",unit:"sentence",total:22,
+    url:"https://learnenglish.britishcouncil.org/free-resources/listening/a2/morning-briefing",
+    lines:[
+      {n:2,p:1,t:"I know you're all busy so I'll keep this briefing quick."},
+      {n:3,p:1,t:"I have some important information about a change in the management team."},
+      {n:6,p:1,t:"In the meantime, we'll continue with our projects as usual."},
+      {n:10,p:3,t:"Don't worry, we've found a solution."},
+      {n:13,p:3,t:"It's only a five-minute walk away."},
+      {n:17,p:4,t:"So, you can't use cash for payments any more."}
+    ]},
+  meeting:{title:"Changing a meeting time",level:"A2",unit:"line",total:16,
+    url:"https://learnenglish.britishcouncil.org/free-resources/listening/a2/changing-meeting-time",
+    lines:[
+      {n:1,who:"Lucy",part:true,t:"Do you have a minute to talk about the meeting next Tuesday?"},
+      {n:3,who:"Lucy",part:true,t:"Would it be possible to move it?"},
+      {n:5,who:"Lucy",part:true,t:"Could we make it 9 o'clock?"},
+      {n:9,who:"Lucy",part:true,t:"My report is ready and I'm looking forward to presenting it."},
+      {n:11,who:"Lucy",t:"I can tell Sven about the time change. I'll see him later."},
+      {n:15,who:"Lucy",part:true,t:"Have a good weekend in the meantime."}
+    ]},
+  message:{title:"Leaving a message",level:"A2",unit:"line",total:21,
+    url:"https://learnenglish.britishcouncil.org/free-resources/listening/a2/leaving-message",
+    lines:[
+      {n:1,who:"Jane",t:"Hello, this is the sales department. Jane Solomon speaking."},
+      {n:2,who:"Peter",t:"Hello, is Maria Fernandez there, please?"},
+      {n:3,who:"Jane",part:true,t:"She's not in the office at the moment."},
+      {n:4,who:"Peter",part:true,t:"Could you take a message, please?"},
+      {n:11,who:"Jane",part:true,t:"I'll give her your message when she comes back to the office."},
+      {n:15,who:"Jane",t:"Can I read that back to you?"}
+    ]},
+  assignment:{title:"Instructions for an assignment",level:"A2",unit:"sentence",total:23,
+    url:"https://learnenglish.britishcouncil.org/free-resources/listening/a2/instructions-assignment",
+    lines:[
+      {n:7,p:2,t:"So, please hand it in on time."},
+      {n:11,p:3,t:"I'll reply to say I've got it."},
+      {n:17,p:5,t:"And lastly, make it easy for me to read!"}
+    ]},
+  plans:{title:"Changing plans",level:"A2",unit:"line",total:23,
+    url:"https://learnenglish.britishcouncil.org/free-resources/listening/a2/changing-plans",
+    lines:[
+      {n:4,who:"Sachi",t:"I see. What's up?"},
+      {n:13,who:"Francesco",t:"How about next week? Are you free then? I can definitely go next Friday."},
+      {n:19,who:"Francesco",part:true,t:"OK, why don't we go out for dinner before my concert?"}
+    ]},
+  late:{title:"Arriving late to class",level:"B1",unit:"line",total:31,
+    url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/arriving-late-class",
+    lines:[
+      {n:7,who:"Student 1",t:"I'm sorry, I didn't catch that. When do we get them?"},
+      {n:13,who:"Student 1",t:"What does SEO mean?"},
+      {n:27,who:"Student 1",t:"You mean, it's not Early American History?"}
+    ]},
+  customer:{title:"A phone call from a customer",level:"B1",unit:"line",total:18,
+    url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/phone-call-customer",
+    lines:[
+      {n:1,who:"Junko",t:"Hello, Junko Mori speaking. How can I help you?"},
+      {n:2,who:"Andrea",part:true,t:"I'm calling about our latest order."},
+      {n:5,who:"Junko",t:"A favour? What do you need?"},
+      {n:11,who:"Junko",part:true,t:"Let me see what I can do."},
+      {n:12,who:"Andrea",t:"That's great, Junko. I appreciate your help."},
+      {n:15,who:"Junko",t:"Sure, no problem. We're happy to help you."}
+    ]},
+  friend:{title:"Meeting an old friend",level:"B1",unit:"line",total:24,
+    url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/meeting-old-friend",
+    lines:[
+      {n:3,who:"Selina",part:true,t:"How have you been?"},
+      {n:5,who:"Selina",t:"It's been ages. At least fifteen years. Wow."},
+      {n:8,who:"Selina",t:"Sorry, you go first."},
+      {n:22,who:"Selina",part:true,t:"I'm happy for you. I really am."}
+    ]},
+  series:{title:"Chatting about a series",level:"B1",unit:"line",total:21,
+    url:"https://learnenglish.britishcouncil.org/free-resources/listening/b1/chatting-about-series",
+    lines:[]}
+},
+mistakes:[
+  {id:"goback",label:"go back to",fr:"Retourner à, revenir à = go back TO + lieu ou chose. Au passé : went back to.",items:[
+    {q:"After lunch, I ___ the office.",opts:["go back at","go back to","go back in"],a:1},
+    {q:"On the phone: \"Let me ___ my notes.\"",opts:["go back to","go back at","back to"],a:0},
+    {q:"She ___ her old company last year.",opts:["went back at","backed to","went back to"],a:2},
+    {q:"In the meeting: \"Could we ___ the first point?\"",opts:["return at","go back to","go back at"],a:1},
+    {q:"Let's ___ the job ad and read it again.",opts:["go back at","go back to","return back at"],a:1},
+    {q:"Before the interview, I ___ the job ad one more time.",opts:["back to","go back at","go back to"],a:2}
+  ]},
+  {id:"target",label:"target countries",fr:"Target countries = les pays cibles, les pays visés. En anglais, le mot qui décrit vient avant le nom et ne prend pas de s.",items:[
+    {q:"I have a list of three ___.",opts:["countries target","target countries","targets countries"],a:1},
+    {q:"English is required in my ___.",opts:["target countries","countries targets","targets country"],a:0},
+    {q:"In the interview: \"Your company works in two of my ___.\"",opts:["targets countries","countries target","target countries"],a:2}
+  ]},
+  {id:"askfor",label:"ask for",fr:"Demander quelque chose = ask FOR something. Sans « for », la phrase n'est pas correcte. Attention : « to demand » = exiger.",items:[
+    {q:"The job ad ___ good English.",opts:["asks","asks for","asks to"],a:1},
+    {q:"I want to ___ more information about the job.",opts:["ask for","ask","ask to"],a:0},
+    {q:"They ___ two years of experience.",opts:["ask to","ask","ask for"],a:2},
+    {q:"You can ___ a later interview time.",opts:["ask","ask for","ask at"],a:1}
+  ]},
+  {id:"passon",label:"pass on",fr:"Pass on = transmettre (un message, une information, un CV). « Past » = le passé : ce n'est pas le même mot.",items:[
+    {q:"Thank you. I will ___ your CV to the manager.",opts:["pass on","past on","pass in"],a:0},
+    {q:"Can you ___ this message to Maria?",opts:["pass in","pass on","past on"],a:1},
+    {q:"Please ___ my application to the right person.",opts:["past on","pass in","pass on"],a:2}
+  ]},
+  {id:"easier",label:"easier (comparatives)",fr:"Adjectif court ou en -y : on ajoute -er (easy, easier ; fast, faster ; short, shorter). Jamais « more easy ». Adjectif long : more interesting. Irrégulier : good, better.",items:[
+    {q:"A short CV is ___ to read than a long CV.",opts:["more easy","easier","more easier"],a:1},
+    {q:"The second interview was ___ than the first.",opts:["easier","more easy","easyer"],a:0},
+    {q:"An earlier time is ___ for me.",opts:["most easy","more easy","easier"],a:2},
+    {q:"On the phone, people speak ___ than in class.",opts:["more fast","faster","more faster"],a:1},
+    {q:"A cover email is ___ than a cover letter.",opts:["shorter","more short","shortest"],a:0},
+    {q:"My English is ___ than last year.",opts:["more good","gooder","better"],a:2},
+    {q:"This job is ___ than the other job.",opts:["interestinger","more interesting","most interesting"],a:1}
+  ]},
+  {id:"younger",label:"younger / eldest",fr:"Younger = plus jeune (jamais « more young »). The eldest = l'aîné ou l'aînée d'une famille de trois personnes ou plus.",items:[
+    {q:"She is two years ___ than her brother.",opts:["more young","younger","young"],a:1},
+    {q:"He has three children. The ___ is 18.",opts:["eldest","more old","elder"],a:0},
+    {q:"The new manager is ___ than the old one.",opts:["youngest","more young","younger"],a:2},
+    {q:"In this family, the grandfather is the ___.",opts:["more old","eldest","elder"],a:1}
+  ]},
+  {id:"german",label:"German",fr:"La langue et la nationalité : German, toujours avec une majuscule. Le pays : Germany.",items:[
+    {q:"The job ad asks for English and ___.",opts:["Germany","german","German"],a:2},
+    {q:"Berlin is in ___.",opts:["Germany","German","germany"],a:0},
+    {q:"She works for a ___ company.",opts:["Germany","German","german"],a:1}
+  ]},
+  {id:"pave",label:"pave the way (not pay)",fr:"Pave the way = ouvrir la voie (to pave = paver). Pas « pay », qui veut dire payer.",items:[
+    {q:"Good English can ___ the way to a better job.",opts:["pay","pave","pass"],a:1},
+    {q:"Her first job ___ the way to a good career.",opts:["paved","paid","payed"],a:0},
+    {q:"A good CV can ___ the way to an interview.",opts:["pay","path","pave"],a:2}
+  ]}
+],
+days:[
+{title:"Job ads: what do they ask for?",rec:"briefing",
+ why:"Your goal is English for work, in another African country. The first step is the job ad: you must understand what it asks for. The recording is a real workplace briefing, the A2 choice on your Welcome cahier list, with words you see in job ads: position, head of department, staff, salary. The drill starts with \"ask for\" and \"pave the way\", two forms from your class mistakes.",
+ whyFr:"Votre objectif est l'anglais pour le travail, dans un autre pays africain. La première étape est l'offre d'emploi : il faut comprendre ce qu'elle demande. L'enregistrement est un vrai briefing d'entreprise, celui de niveau A2 de la liste de votre cahier Welcome, avec des mots que l'on voit dans les offres : position, head of department, staff, salary. L'exercice commence par « ask for » et « pave the way », deux formes notées en cours.",
+ phrases:[
+  {en:"I am looking for a job in another African country.",fr:"Je cherche un emploi dans un autre pays africain."},
+  {en:"Many jobs in Africa require English.",fr:"Beaucoup d'emplois en Afrique exigent l'anglais."},
+  {en:"I saw a job ad online.",fr:"J'ai vu une offre d'emploi en ligne."},
+  {en:"The ad asks for good English.",fr:"L'offre demande un bon anglais."},
+  {en:"English is required for this position.",fr:"L'anglais est exigé pour ce poste."},
+  {en:"I have the right skills for this job.",fr:"J'ai les bonnes compétences pour ce poste."}
+ ],
+ listenNote:"First time with this recording. A manager speaks to the staff. Listen for the big ideas.",
+ questions:[
+  {q:"Who is leaving at the end of this week?",opts:["The new manager","The head of department","The canteen manager"],a:1,ref:[4]},
+  {q:"When does his replacement start?",opts:["At the end of next month","Next week","Tomorrow"],a:0,ref:[5]},
+  {q:"How can staff pay in the canteen now?",opts:["With cash only","With a bank cheque","With a smartphone or the company ID card"],a:2,ref:[18]}
+ ],
+ shadow:[2,3,10],
+ dictation:[
+  {t:"Don't worry, we've found a solution.",n:10},
+  {t:"The ad asks for good English."},
+  {t:"I am looking for a job in another African country."}
+ ],
+ pairs:[["a job","a position","S"],["to apply","an application","F"],["to employ","an employer","F"],["to require","a requirement","F"],["a salary","pay","S"]],
+ drill:["askfor:0","askfor:1","pave:0","target:0"],
+ speak:{task:"Say 3 sentences aloud: the job you are looking for, where, and what the ads ask for. If you have no country yet, say \"another African country\".",
+  fr:"Dites 3 phrases à voix haute : l'emploi que vous cherchez, où, et ce que demandent les offres. Si vous n'avez pas encore choisi de pays, dites « another African country ».",
+  checks:["I said \"ask for\", not \"ask\" alone.","I used \"require\" or \"is required\".","I spoke for 30 seconds without French."],
+  model:"I am looking for a job in another African country. Many jobs in Africa require English. The ads ask for good English and experience."},
+ homework:"Tomorrow before your practice: find one real job ad in English. Read only the part \"what they ask for\". 5 minutes.",
+ homeworkFr:"Demain, avant votre séance : trouvez une vraie offre d'emploi en anglais. Lisez seulement la partie « ce qu'ils demandent ». 5 minutes."},
+{title:"Introducing yourself and your experience",rec:"message",
+ why:"In an email, on the phone and in an interview, you first say who you are. You are from Burkina Faso and you have experience: say it simply and clearly. In this A2 recording, people say who they are on a real office phone call. The drill trains \"target countries\" and \"go back to\", two forms from your mistakes list.",
+ whyFr:"Dans un e-mail, au téléphone et en entretien, on commence par dire qui on est. Vous venez du Burkina Faso et vous avez de l'expérience : dites-le simplement et clairement. Dans cet enregistrement A2, des personnes se présentent lors d'un vrai appel de bureau. L'exercice entraîne « target countries » et « go back to », deux formes de votre liste.",
+ phrases:[
+  {en:"Hello, my name is Belinda. Nice to meet you.",fr:"Bonjour, je m'appelle Belinda. Enchantée.",tag:"\"Nice to meet you\" is from your Welcome cahier"},
+  {en:"I am from Burkina Faso.",fr:"Je viens du Burkina Faso."},
+  {en:"I speak French and I am improving my English.",fr:"Je parle français et j'améliore mon anglais."},
+  {en:"I have ... years of experience in ...",fr:"J'ai ... ans d'expérience en ..."},
+  {en:"At the moment, I am looking for a new job.",fr:"En ce moment, je cherche un nouvel emploi."},
+  {en:"I would like to work in another African country.",fr:"Je voudrais travailler dans un autre pays africain."}
+ ],
+ listenNote:"First time with this recording. Who are the people? How do they say who they are?",
+ questions:[
+  {q:"How does Jane answer the phone?",opts:["With her first name only","With her department and her full name","With the company address"],a:1,ref:[1]},
+  {q:"Where is Maria Fernandez?",opts:["On her lunch break","In a meeting","On holiday"],a:0,ref:[3]},
+  {q:"Who does Peter want to speak to?",opts:["Jane Solomon","The sales manager","Maria Fernandez"],a:2,ref:[2]}
+ ],
+ shadow:[1,2,3],
+ dictation:[
+  {t:"She's not in the office at the moment.",n:3},
+  {t:"I am from Burkina Faso."},
+  {t:"I would like to work in another African country."}
+ ],
+ pairs:[["to introduce","an introduction","F"],["experience","experienced","F"],["at the moment","now","S"],["a country","a nation","S"],["to learn","a learner","F"]],
+ drill:["target:1","target:2","askfor:2","goback:0"],
+ speak:{task:"Introduce yourself aloud in 4 sentences: your name, where you are from, your experience, what you want. Do it two times.",
+  fr:"Présentez-vous à voix haute en 4 phrases : votre nom, d'où vous venez, votre expérience, ce que vous voulez. Faites-le deux fois.",
+  checks:["I said my name and where I am from.","I said one sentence about my experience.","I said what I want: a job, and where.","The second time was easier than the first."],
+  model:"Hello, my name is Belinda. I am from Burkina Faso. I have ... years of experience in ... I would like to work in another African country."},
+ homework:"Tonight: record your 4 sentences from Section 7 on your phone and listen one time. 4 minutes.",
+ homeworkFr:"Ce soir : enregistrez vos 4 phrases de la section 7 sur votre téléphone et écoutez-les une fois. 4 minutes."},
+{title:"Applying: your CV and your cover email",rec:"assignment",
+ why:"An application has a deadline, an email and a clear document, like the essay in this A2 recording. Same words, new use for your goal: on time, by email, easy to read. \"Easier\" is on your mistakes list, and a good CV is easier to read.",
+ whyFr:"Une candidature a une date limite, un e-mail et un document clair, comme le devoir de cet enregistrement A2. Les mêmes mots, un nouvel usage pour votre objectif : à temps, par e-mail, facile à lire. « Easier » est dans votre liste, et un bon CV est plus facile à lire.",
+ phrases:[
+  {en:"I am writing to apply for the position of ...",fr:"Je vous écris pour postuler au poste de ..."},
+  {en:"Please find my CV attached.",fr:"Veuillez trouver mon CV en pièce jointe."},
+  {en:"I worked as ... for ... years.",fr:"J'ai travaillé comme ... pendant ... ans."},
+  {en:"I am ready to move to another country for this job.",fr:"Je suis prête à m'installer dans un autre pays pour ce poste."},
+  {en:"I am available for an interview.",fr:"Je suis disponible pour un entretien."},
+  {en:"I look forward to your reply.",fr:"Dans l'attente de votre réponse."}
+ ],
+ listenNote:"First time with this recording. A teacher gives rules for a document. Listen for the date and the email rule.",
+ questions:[
+  {q:"What is the deadline for the essay?",opts:["October the 19th","October the 18th","October the 28th"],a:1,ref:[3]},
+  {q:"What happens if the essay is late?",opts:["The teacher won't mark it","Nothing","The teacher marks it later"],a:0,ref:[5]},
+  {q:"What is better for the teacher: email or paper?",opts:["Paper","Both are the same","Email"],a:2,ref:[14]}
+ ],
+ shadow:[7,11,17],
+ dictation:[
+  {t:"So, please hand it in on time.",n:7},
+  {t:"Please find my CV attached."},
+  {t:"I am available for an interview."}
+ ],
+ pairs:[["to apply","an applicant","F"],["to attach","an attachment","F"],["a deadline","a closing date","S"],["a CV","a résumé","S"],["available","availability","F"]],
+ drill:["easier:0","easier:4","passon:2","pave:2"],
+ speak:{task:"Say your cover email aloud, 4 sentences: why you write, your CV, your experience, a polite end.",
+  fr:"Dites votre e-mail de candidature à voix haute, 4 phrases : pourquoi vous écrivez, votre CV, votre expérience, une fin polie.",
+  checks:["I said why I write.","I said \"Please find my CV attached\".","I said one sentence about my experience.","I finished with \"I look forward to your reply\"."],
+  model:"I am writing to apply for the position of ... Please find my CV attached. I worked as ... for ... years. I look forward to your reply."},
+ homework:"Tonight: write your 4 sentences in the notes box of Section 7. 5 minutes.",
+ homeworkFr:"Ce soir : écrivez vos 4 phrases dans la case de notes de la section 7. 5 minutes."},
+{title:"Phone calls and messages at work",rec:"message",
+ why:"At work, in any country, you answer the phone and you take messages. A phone call is hard listening: no face, no text. You know \"Leaving a message\" from Day 2, so today you catch the details. It trains \"pass on\" and \"ask for\", two forms from your mistakes list.",
+ whyFr:"Au travail, dans tous les pays, on répond au téléphone et on prend des messages. Un appel est une écoute difficile : pas de visage, pas de texte. Vous connaissez « Leaving a message » depuis le jour 2 : aujourd'hui vous saisissez les détails. Cela entraîne « pass on » et « ask for », deux formes de votre liste.",
+ phrases:[
+  {en:"Hello, Belinda speaking.",fr:"Allô, Belinda à l'appareil."},
+  {en:"I am calling about the job ad.",fr:"J'appelle au sujet de l'offre d'emploi."},
+  {en:"Could you take a message, please?",fr:"Pouvez-vous prendre un message, s'il vous plaît ?",tag:"in today's recording, line 4"},
+  {en:"I'll pass on your message.",fr:"Je transmets votre message."},
+  {en:"Could you call me back, please?",fr:"Pouvez-vous me rappeler, s'il vous plaît ?"},
+  {en:"Can I read that back to you?",fr:"Je peux vous le relire ?",tag:"in today's recording, line 15"}
+ ],
+ listenNote:"Second time with this recording (Day 2). Today: the details of the call.",
+ questions:[
+  {q:"What does Peter want?",opts:["A new job","Maria to call him back","A table for lunch"],a:1,ref:[10]},
+  {q:"What is the call about?",opts:["The PXO project","A job interview","A lunch"],a:0,ref:[10]},
+  {q:"Why does Peter give his email address too?",opts:["His phone is broken","He is on holiday","He may be in a meeting when Maria calls back"],a:2,ref:[12]}
+ ],
+ shadow:[4,11,15],
+ dictation:[
+  {t:"I'll give her your message when she comes back to the office.",n:11},
+  {t:"I'll pass on your message."},
+  {t:"I am calling about the job ad."}
+ ],
+ pairs:[["to phone","to call","S"],["to call back","to phone again","S"],["to reply","to answer","S"],["a colleague","a co-worker","S"],["to inform","information","F"]],
+ drill:["passon:0","passon:1","askfor:1","goback:1"],
+ speak:{task:"Leave a voice message for a company: your name, the job ad, your phone number slowly, and ask them to call you back. Do it two times.",
+  fr:"Laissez un message vocal à une entreprise : votre nom, l'offre d'emploi, votre numéro lentement, et demandez qu'on vous rappelle. Faites-le deux fois.",
+  checks:["I said my name clearly.","I said my number slowly, in English.","I said \"Could you call me back, please?\".","The second time was easier than the first."],
+  model:"Hello, this is Belinda. I am calling about the job ad. My number is ... Could you call me back, please? Thank you. Goodbye."},
+ homework:"Tonight: say your phone number in English five times, slowly, then fast. 2 minutes.",
+ homeworkFr:"Ce soir : dites votre numéro de téléphone en anglais cinq fois, lentement puis vite. 2 minutes."},
+{title:"The interview time: polite and clear",rec:"meeting",
+ why:"The company answers your application: now you agree on an interview time, politely. In this A2 recording two colleagues change a meeting time. It gives you \"earlier\", the same pattern as \"easier\" on your mistakes list.",
+ whyFr:"L'entreprise répond à votre candidature : il faut maintenant fixer l'heure de l'entretien, poliment. Dans cet enregistrement A2, deux collègues changent l'heure d'une réunion. Vous y entendez « earlier », le même modèle que « easier » dans votre liste.",
+ phrases:[
+  {en:"Thank you for your answer.",fr:"Merci pour votre réponse."},
+  {en:"I am free on Tuesday morning.",fr:"Je suis libre mardi matin."},
+  {en:"Would it be possible to move it?",fr:"Serait-il possible de le déplacer ?",tag:"in today's recording, line 3"},
+  {en:"Could we make it 9 o'clock?",fr:"Pourrions-nous dire 9 heures ?",tag:"in today's recording, line 5"},
+  {en:"An earlier time is easier for me.",fr:"Un horaire plus tôt est plus facile pour moi."},
+  {en:"Just to confirm: Thursday at ten.",fr:"Pour confirmer : jeudi à 10 h.",tag:"from your Welcome cahier"}
+ ],
+ listenNote:"First time with this recording. Listen for the times.",
+ questions:[
+  {q:"What time was the meeting at first?",opts:["9","11","1 p.m."],a:1,ref:[2]},
+  {q:"What new time does Lucy ask for?",opts:["9 o'clock","12","1 p.m."],a:0,ref:[5]},
+  {q:"Who will tell everyone about the change?",opts:["Lucy, by phone","Sven","Anna, by email"],a:2,ref:[12]}
+ ],
+ shadow:[1,3,5],
+ dictation:[
+  {t:"Could we make it 9 o'clock?",n:5},
+  {t:"An earlier time is easier for me."},
+  {t:"Thank you for your answer."}
+ ],
+ pairs:[["to meet","a meeting","F"],["free","available","S"],["early","earlier","F"],["possible","a possibility","F"],["to move","to change","S"]],
+ drill:["easier:2","easier:1","askfor:3","younger:2"],
+ speak:{task:"A company offers you an interview on Monday at 8. It is too early for you. Answer aloud: say thank you, ask for a later time, confirm the day and the time.",
+  fr:"Une entreprise vous propose un entretien lundi à 8 h. C'est trop tôt pour vous. Répondez à voix haute : remerciez, demandez un horaire plus tard, confirmez le jour et l'heure.",
+  checks:["I said thank you.","I used \"Could we...?\" or \"Would it be possible...?\".","I used one comparative: later, earlier or easier.","I confirmed the day and the time."],
+  model:"Thank you for your answer. Would it be possible to move it? A later time is easier for me. Could we make it 10 o'clock? Just to confirm: Monday at ten."},
+ homework:"Tonight: Section 4 again. Write the 3 sentences from memory, then check. 3 minutes.",
+ homeworkFr:"Ce soir : refaites la section 4. Écrivez les 3 phrases de mémoire, puis vérifiez. 3 minutes."},
+{title:"A simple interview",rec:"briefing",
+ why:"The company likes your application: now the interview. The first questions are simple and always the same: who are you, what is your experience, why this job. You know the briefing from Day 1, so today your ear is free for the details. The drill puts \"target countries\" and \"pave the way\" in interview answers.",
+ whyFr:"L'entreprise aime votre candidature : voici l'entretien. Les premières questions sont simples et toujours les mêmes : qui êtes-vous, quelle est votre expérience, pourquoi ce poste. Vous connaissez le briefing du jour 1 : aujourd'hui votre oreille est libre pour les détails. L'exercice met « target countries » et « pave the way » dans des réponses d'entretien.",
+ phrases:[
+  {en:"Thank you for inviting me.",fr:"Merci de m'avoir invitée."},
+  {en:"I have experience in ...",fr:"J'ai de l'expérience en ..."},
+  {en:"My strong point is ...",fr:"Mon point fort, c'est ..."},
+  {en:"I would like this job because ...",fr:"Je voudrais ce poste parce que ..."},
+  {en:"I am improving my English every day.",fr:"J'améliore mon anglais chaque jour."},
+  {en:"Sorry, do you mean ...?",fr:"Pardon, vous voulez dire ... ?",tag:"from your Welcome cahier"}
+ ],
+ listenNote:"Second time with this recording (Day 1). Today: the details about the car park.",
+ questions:[
+  {q:"Where can staff park during the work on the car park?",opts:["In the street","In the local church car park","At the station"],a:1,ref:[11]},
+  {q:"How far is it on foot?",opts:["Five minutes","Fifteen minutes","One hour"],a:0,ref:[13]},
+  {q:"When must they leave the church car park?",opts:["Before 8.30 a.m.","After 6 p.m.","Before 6 p.m."],a:2,ref:[14]}
+ ],
+ shadow:[6,13,17],
+ dictation:[
+  {t:"So, you can't use cash for payments any more.",n:17},
+  {t:"Thank you for inviting me."},
+  {t:"I am improving my English every day."}
+ ],
+ pairs:[["a strong point","a strength","S"],["to improve","an improvement","F"],["to hire","to recruit","S"],["to organise","organised","F"],["an interview","an interviewer","F"]],
+ drill:["target:0","pave:1","easier:5","german:2"],
+ speak:{task:"Answer two interview questions aloud. One: \"Tell me about yourself.\" Two: \"Why do you want this job?\" 2 sentences for each. Do it two times.",
+  fr:"Répondez à voix haute à deux questions d'entretien. Un : « Parlez-moi de vous. » Deux : « Pourquoi voulez-vous ce poste ? » 2 phrases pour chacune. Faites-le deux fois.",
+  checks:["I said who I am and where I am from.","I used \"I have experience in ...\".","I gave one reason with \"because\".","The second time was easier than the first."],
+  model:"My name is Belinda and I am from Burkina Faso. I have experience in ... I would like this job because ... My strong point is ..."},
+ homework:"Tonight: record your two answers from Section 7 on your phone and listen one time. 4 minutes.",
+ homeworkFr:"Ce soir : enregistrez vos deux réponses de la section 7 sur votre téléphone et écoutez-les une fois. 4 minutes."},
+{title:"Meetings: agree, go back, confirm",rec:"meeting",
+ why:"In a new job you are in meetings from the first week. You know \"Changing a meeting time\" from Day 5: today you take its polite, clear sentences for your own meetings. \"I agree\" comes from your Welcome cahier. The drill trains \"go back to\", because in a meeting you often go back to a point.",
+ whyFr:"Dans un nouvel emploi, on est en réunion dès la première semaine. Vous connaissez « Changing a meeting time » depuis le jour 5 : aujourd'hui vous reprenez ses phrases polies et claires pour vos propres réunions. « I agree » vient de votre cahier Welcome. L'exercice entraîne « go back to », car en réunion on revient souvent à un point.",
+ phrases:[
+  {en:"I agree.",fr:"Je suis d'accord. Agree est un verbe : pas « I am agree ».",tag:"from your Welcome cahier"},
+  {en:"Do you have a minute?",fr:"Vous avez une minute ?",tag:"from today's recording, line 1"},
+  {en:"Could we go back to the first point?",fr:"Pourrions-nous revenir au premier point ?"},
+  {en:"My report is ready.",fr:"Mon rapport est prêt.",tag:"from today's recording, line 9"},
+  {en:"I'll send an email to confirm.",fr:"J'envoie un e-mail pour confirmer.",tag:"from today's recording, line 12"},
+  {en:"Could you say that again, please?",fr:"Vous pouvez répéter, s'il vous plaît ?",tag:"from your Welcome cahier"}
+ ],
+ listenNote:"Second time with this recording (Day 5). Today: the reasons and the end.",
+ questions:[
+  {q:"Why does Lucy want to change the time?",opts:["She is on holiday","She has another important meeting at 12","Her report is not ready"],a:1,ref:[5]},
+  {q:"Is Lucy's report ready?",opts:["Yes","No","She has no report"],a:0,ref:[9]},
+  {q:"What does Lucy wish Anna at the end?",opts:["Good luck","A good holiday","A good weekend"],a:2,ref:[15]}
+ ],
+ shadow:[9,11,15],
+ dictation:[
+  {t:"My report is ready and I'm looking forward to presenting it.",n:9},
+  {t:"Could we go back to the first point?"},
+  {t:"I'll send an email to confirm."}
+ ],
+ pairs:[["to agree","an agreement","F"],["to present","a presentation","F"],["to confirm","a confirmation","F"],["to postpone","to delay","S"],["a point","a topic","S"]],
+ drill:["goback:3","goback:4","easier:6","askfor:0"],
+ speak:{task:"You are in a meeting. Say aloud: you agree with one idea, you ask to go back to one point, you confirm the day and the time of the next meeting.",
+  fr:"Vous êtes en réunion. Dites à voix haute : vous êtes d'accord avec une idée, vous demandez de revenir à un point, vous confirmez le jour et l'heure de la prochaine réunion.",
+  checks:["I said \"I agree\", not \"I am agree\".","I said \"go back to\".","I confirmed a day and a time.","I spoke for 30 seconds without French."],
+  model:"I agree with this idea. Could we go back to the first point? Just to confirm: the next meeting is on Thursday at ten."},
+ homework:"Tonight: Section 1 again. Say phrases 3, 4 and 5 aloud, three times each. 2 minutes.",
+ homeworkFr:"Ce soir : refaites la section 1. Dites les phrases 3, 4 et 5 à voix haute, trois fois chacune. 2 minutes."},
+{title:"Small talk with colleagues",rec:"plans",
+ why:"At work, people also talk before the meeting, at lunch, in the corridor. Small talk is short and fast, and it helps you find your place in a new team. In this A2 recording two friends talk in short, fast lines: a problem, then a new plan. \"Younger\" and \"eldest\" are on your mistakes list, and family is a common small-talk topic.",
+ whyFr:"Au travail, on parle aussi avant la réunion, au déjeuner, dans le couloir. Ces petites conversations sont courtes et rapides, et elles aident à trouver sa place dans une nouvelle équipe. Dans cet enregistrement A2, deux amis parlent avec des phrases courtes et rapides : un problème, puis un nouveau projet. « Younger » et « eldest » sont dans votre liste, et la famille est un sujet de conversation courant.",
+ phrases:[
+  {en:"How are you today?",fr:"Comment allez-vous aujourd'hui ?"},
+  {en:"How was your weekend?",fr:"Comment s'est passé votre week-end ?"},
+  {en:"What's up?",fr:"Qu'est-ce qui se passe ? (familier, entre collègues proches)",tag:"in today's recording, line 4"},
+  {en:"How about next week?",fr:"Et la semaine prochaine ?",tag:"in today's recording, line 13"},
+  {en:"Are you free then?",fr:"Vous êtes libre à ce moment-là ?",tag:"in today's recording, line 13"},
+  {en:"See you tomorrow. Have a good evening.",fr:"À demain. Bonne soirée."}
+ ],
+ listenNote:"First time with this recording. Two friends, one problem. What is the problem?",
+ questions:[
+  {q:"Why can't Francesco go to the theatre on Friday?",opts:["He is ill","He has no ticket","He has a concert"],a:2,ref:[9]},
+  {q:"When is Sachi going to buy the tickets?",opts:["This afternoon","Tomorrow","Next week"],a:0,ref:[6]},
+  {q:"What does Francesco suggest for this Friday?",opts:["The cinema","Dinner before his concert","A birthday party"],a:1,ref:[19]}
+ ],
+ shadow:[4,13,19],
+ dictation:[
+  {t:"I can definitely go next Friday.",n:13},
+  {t:"How was your weekend?"},
+  {t:"See you tomorrow. Have a good evening."}
+ ],
+ pairs:[["to chat","a chat","F"],["a friend","friendly","F"],["a break","a pause","S"],["fine","well","S"],["to plan","a plan","F"]],
+ drill:["younger:0","younger:1","younger:3","easier:3"],
+ speak:{task:"Small talk, alone. Greet a colleague, ask about the weekend, answer the same question about your weekend, say goodbye. 4 sentences.",
+  fr:"Petite conversation, seule. Saluez un collègue, posez une question sur le week-end, répondez à la même question sur votre week-end, dites au revoir. 4 phrases.",
+  checks:["I asked one question.","I answered about my weekend in the past.","I said goodbye politely.","I did not stop for more than 5 seconds."],
+  model:"Hi, how are you today? How was your weekend? My weekend was good: I rested and I watched a series. See you tomorrow. Have a good evening."},
+ homework:"Tomorrow: say \"How are you today?\" and one more question in English to one person, or aloud to yourself. 1 minute.",
+ homeworkFr:"Demain : dites « How are you today? » et une autre question en anglais à une personne, ou à voix haute pour vous-même. 1 minute."},
+{title:"Asking for clarification",rec:"late",
+ why:"First B1 recording, a step up on purpose. In a new job in English you will not understand everything, and that is normal: good professionals ask. In this recording a student asks again and again: I didn't catch that, what does it mean, you mean...? You take his questions for your own calls and meetings.",
+ whyFr:"Premier enregistrement B1, un cran au-dessus, exprès. Dans un nouvel emploi en anglais, on ne comprend pas tout, et c'est normal : les bons professionnels posent des questions. Dans cet enregistrement, un étudiant redemande plusieurs fois : je n'ai pas saisi, qu'est-ce que ça veut dire, vous voulez dire... ? Vous reprenez ses questions pour vos propres appels et réunions.",
+ phrases:[
+  {en:"I'm sorry, I didn't catch that.",fr:"Pardon, je n'ai pas saisi.",tag:"in today's recording, line 7"},
+  {en:"Could you say that again, please?",fr:"Vous pouvez répéter, s'il vous plaît ?",tag:"from your Welcome cahier"},
+  {en:"Could you speak more slowly, please?",fr:"Vous pouvez parler plus lentement, s'il vous plaît ?",tag:"from your Welcome cahier"},
+  {en:"What does ... mean?",fr:"Que veut dire ... ?",tag:"from today's recording, line 13"},
+  {en:"Could you spell that, please?",fr:"Pouvez-vous l'épeler, s'il vous plaît ?"},
+  {en:"OK. Got it.",fr:"D'accord. Compris.",tag:"in today's recording, line 9"}
+ ],
+ listenNote:"First time, and it is B1. Do not try to catch every word. Catch three facts.",
+ questions:[
+  {q:"When do the students get their tests back?",opts:["Today","Next Tuesday","Next month"],a:1,ref:[6,8]},
+  {q:"What page are they on?",opts:["Page 34","Page 43","Page 14"],a:0,ref:[10]},
+  {q:"What is the surprise at the end?",opts:["The teacher is absent","The test is today","Student 1 is in the wrong class"],a:2,ref:[28]}
+ ],
+ shadow:[7,13,27],
+ dictation:[
+  {t:"I'm sorry, I didn't catch that.",n:7},
+  {t:"Could you spell that, please?"},
+  {t:"Could you speak more slowly, please?"}
+ ],
+ pairs:[["to explain","an explanation","F"],["to understand","to get","S"],["to repeat","to say again","S"],["clear","clearly","F"],["to mean","a meaning","F"]],
+ drill:["german:0","german:1","passon:2","askfor:3"],
+ speak:{task:"Fictional situation. A colleague says fast: \"Can you fill in this form and hand it in by Friday?\" Answer aloud: say you did not catch it, ask what one word means, then confirm the day.",
+  fr:"Situation fictive. Un collègue dit vite : « Can you fill in this form and hand it in by Friday? » Répondez à voix haute : dites que vous n'avez pas saisi, demandez le sens d'un mot, puis confirmez le jour.",
+  checks:["I said \"I'm sorry, I didn't catch that\".","I asked \"What does ... mean?\".","I confirmed with \"Just to confirm: ...\" or \"You mean ...?\".","I stayed polite and calm."],
+  model:"I'm sorry, I didn't catch that. Could you say that again, please? What does \"fill in\" mean? OK, got it. Just to confirm: by Friday."},
+ homework:"Tonight: play \"Arriving late to class\" one more time and shadow lines 7 and 13. 3 minutes.",
+ homeworkFr:"Ce soir : réécoutez « Arriving late to class » une fois et faites le shadowing des répliques 7 et 13. 3 minutes."},
+{title:"A phone call at work: asking politely",rec:"customer",
+ why:"Second B1 recording: a real business phone call. One person asks for something difficult, politely, and the other person finds a solution. You hear how to ask, how to say yes, and how to confirm by email. \"Ask for\" is on your mistakes list: today you practise it in a real work situation.",
+ whyFr:"Deuxième enregistrement B1 : un vrai appel professionnel. Une personne demande quelque chose de difficile, poliment, et l'autre trouve une solution. Vous entendez comment demander, comment dire oui, et comment confirmer par e-mail. « Ask for » est dans votre liste : aujourd'hui vous le pratiquez dans une vraie situation de travail.",
+ phrases:[
+  {en:"How can I help you?",fr:"Comment puis-je vous aider ?",tag:"in today's recording, line 1"},
+  {en:"I'm calling about ...",fr:"J'appelle au sujet de ...",tag:"from today's recording, line 2"},
+  {en:"I need a favour.",fr:"J'ai besoin d'un service.",tag:"in today's recording, line 4"},
+  {en:"Let me see what I can do.",fr:"Je vais voir ce que je peux faire.",tag:"in today's recording, line 11"},
+  {en:"I appreciate your help.",fr:"Je vous remercie de votre aide.",tag:"in today's recording, line 12"},
+  {en:"Can you send me an email to confirm?",fr:"Pouvez-vous m'envoyer un e-mail pour confirmer ?",tag:"from today's recording, line 14"}
+ ],
+ listenNote:"First time, and it is B1. Two people, one request. What does Andrea ask for?",
+ questions:[
+  {q:"Why is Andrea calling?",opts:["The order did not arrive","About the invoice and the payment terms","To cancel the order"],a:1,ref:[4]},
+  {q:"What does she ask for?",opts:["60 days to pay, not 30","A lower price","A faster delivery"],a:0,ref:[6]},
+  {q:"What does Junko decide?",opts:["She says no","She asks her manager","She makes an exception this time"],a:2,ref:[11]}
+ ],
+ shadow:[1,11,12],
+ dictation:[
+  {t:"Let me see what I can do.",n:11},
+  {t:"I would like to ask for more information."},
+  {t:"Can you send me an email to confirm?"}
+ ],
+ pairs:[["a customer","a client","S"],["to deliver","a delivery","F"],["to pay","a payment","F"],["to help","helpful","F"],["an invoice","a bill","S"]],
+ drill:["askfor:2","passon:0","easier:3","goback:5"],
+ speak:{task:"Phone a colleague and ask for something. Example: you need a document before Friday. Say who you are, why you call, ask politely, say thank you.",
+  fr:"Téléphonez à un collègue pour demander quelque chose. Exemple : vous avez besoin d'un document avant vendredi. Dites qui vous êtes, pourquoi vous appelez, demandez poliment, remerciez.",
+  checks:["I said who I am.","I said \"I'm calling about ...\".","I asked with \"Could you ...?\" or \"I would like to ask for ...\".","I said \"I appreciate your help\"."],
+  model:"Hello, Belinda speaking. I'm calling about the report. I need a favour: could you send me the document before Friday? I appreciate your help."},
+ homework:"Tonight: play \"A phone call from a customer\" one more time and shadow lines 11 and 12. 3 minutes.",
+ homeworkFr:"Ce soir : réécoutez « A phone call from a customer » une fois et faites le shadowing des répliques 11 et 12. 3 minutes."},
+{title:"Small talk, one step up: meeting someone again",rec:"friend",
+ why:"Third B1 recording. Two people meet again after many years and catch up: natural speech, pauses, short answers. In a new country and a new job you meet many people, and you meet them again. Today you learn to open a friendly conversation, to react to news and to close it well.",
+ whyFr:"Troisième enregistrement B1. Deux personnes se retrouvent après de nombreuses années et prennent des nouvelles : une parole naturelle, des pauses, des réponses courtes. Dans un nouveau pays et un nouvel emploi, on rencontre beaucoup de monde, et on recroise ces personnes. Aujourd'hui vous apprenez à ouvrir une conversation amicale, à réagir à une nouvelle et à bien la conclure.",
+ phrases:[
+  {en:"How have you been?",fr:"Comment allez-vous depuis le temps ?",tag:"in today's recording, line 3"},
+  {en:"It's been ages.",fr:"Ça fait une éternité.",tag:"in today's recording, line 5"},
+  {en:"Sorry, you go first.",fr:"Pardon, à vous d'abord.",tag:"in today's recording, line 8"},
+  {en:"I'm sorry to hear that.",fr:"Je suis désolée de l'apprendre.",tag:"in today's recording, line 11"},
+  {en:"I'm happy for you.",fr:"Je suis contente pour vous.",tag:"in today's recording, line 22"},
+  {en:"Are you watching a good series at the moment?",fr:"Vous regardez une bonne série en ce moment ?"}
+ ],
+ listenNote:"First time, and it is B1. Two old friends meet. Listen for the news about Patrick.",
+ questions:[
+  {q:"How long is it since they last met?",opts:["Five months","At least fifteen years","Two years"],a:1,ref:[5]},
+  {q:"What has Patrick just celebrated?",opts:["His tenth wedding anniversary","A new job","His birthday"],a:0,ref:[17]},
+  {q:"How old are Patrick's children?",opts:["Two and four","Ten and fifteen","Five and eight"],a:2,ref:[19]}
+ ],
+ shadow:[3,5,8],
+ dictation:[
+  {t:"I'm happy for you. I really am.",n:22},
+  {t:"Nice to see you again."},
+  {t:"Are you watching a good series at the moment?"}
+ ],
+ pairs:[["to marry","married","F"],["happy","happiness","F"],["to celebrate","a celebration","F"],["ages","a long time","S"],["kids","children","S"]],
+ drill:["younger:2","younger:1","goback:2","pave:0"],
+ speak:{task:"You meet a colleague again after a long time. Say 4 things aloud: a greeting, a question about work, one piece of news about you, a question about a series or a film.",
+  fr:"Vous recroisez un collègue après longtemps. Dites 4 choses à voix haute : une salutation, une question sur le travail, une nouvelle vous concernant, une question sur une série ou un film.",
+  checks:["I opened with \"How have you been?\" or \"Nice to see you again\".","I asked one question about work.","I gave one piece of news about me.","I asked one question about a series or a film."],
+  model:"Nice to see you again! How have you been? How is your work? I have some news: I am applying for jobs in English. Are you watching a good series at the moment?"},
+ homework:"Tonight: play \"Meeting an old friend\" one more time and shadow lines 5 and 8. 3 minutes.",
+ homeworkFr:"Ce soir : réécoutez « Meeting an old friend » une fois et faites le shadowing des répliques 5 et 8. 3 minutes."},
+{title:"Review: from the job ad to the first week",rec:"customer",
+ why:"Day 12 puts your whole road together: the ad, the application, the interview, the phone, the meeting, the small talk. You hear the B1 business call from Day 10 again. Check how much more you catch now.",
+ whyFr:"Le jour 12 réunit tout votre parcours : l'offre, la candidature, l'entretien, le téléphone, la réunion, la conversation entre collègues. Vous réécoutez l'appel professionnel B1 du jour 10. Vérifiez tout ce que vous comprenez en plus maintenant.",
+ phrases:[
+  {en:"The ad asks for good English.",fr:"L'offre demande un bon anglais."},
+  {en:"Please find my CV attached.",fr:"Veuillez trouver mon CV en pièce jointe."},
+  {en:"I am from Burkina Faso and I have experience in ...",fr:"Je viens du Burkina Faso et j'ai de l'expérience en ..."},
+  {en:"Could we go back to the first point?",fr:"Pourrions-nous revenir au premier point ?"},
+  {en:"I'm sorry, I didn't catch that.",fr:"Pardon, je n'ai pas saisi."},
+  {en:"English can pave the way to a job in another country.",fr:"L'anglais peut ouvrir la voie à un emploi dans un autre pays."}
+ ],
+ listenNote:"Second time with this B1 recording (Day 10). Today: the details.",
+ questions:[
+  {q:"Which company is Andrea from?",opts:["Blue Line","Red Band","Green Field"],a:1,ref:[2]},
+  {q:"What else does Andrea want to do?",opts:["Place another new order","Visit the office","Change the product"],a:0,ref:[8]},
+  {q:"What does Andrea ask Junko to send?",opts:["A new invoice","A parcel","A quick email confirmation"],a:2,ref:[14]}
+ ],
+ shadow:[2,5,15],
+ dictation:[
+  {t:"Sure, no problem. We're happy to help you.",n:15},
+  {t:"English can pave the way to a job in another country."},
+  {t:"I would like to apply for this position."}
+ ],
+ pairs:[["a job","a position","S"],["to apply","an application","F"],["to require","a requirement","F"],["a CV","a résumé","S"],["a colleague","a co-worker","S"]],
+ drill:["askfor:1","target:1","german:1","passon:1","easier:0","younger:0","goback:3","pave:2"],
+ speak:{task:"3 minutes, no notes. One: who you are and your experience. Two: the job you want and what the ads ask for. Three: your next step.",
+  fr:"3 minutes, sans notes. Un : qui vous êtes et votre expérience. Deux : l'emploi que vous voulez et ce que demandent les offres. Trois : votre prochaine étape.",
+  checks:["I introduced myself and my experience.","I used \"ask for\" and one comparative.","I spoke for 2 minutes or more.","I know what I want to ask Stephen in class."],
+  model:"My name is Belinda and I am from Burkina Faso. I have experience in ... I am looking for a job in another African country. The ads ask for ... My next step is ..."},
+ homework:"Today: press the email button below and send your answers to Stephen. 2 minutes. Then choose the day you want to repeat in \"12 days\".",
+ homeworkFr:"Aujourd'hui : appuyez sur le bouton e-mail ci-dessous et envoyez vos réponses à Stephen. 2 minutes. Puis choisissez le jour à refaire dans « 12 days »."}
+]
+};
+/* ======================= END OF DATA BLOCK ======================== */
+
+(function(){
+"use strict";
+var N=DATA.days.length;
+var MIS={};DATA.mistakes.forEach(function(m){MIS[m.id]=m;});
+var ACTS=[
+ {n:1,title:"Essential phrases",min:3},
+ {n:2,title:"Listening",min:4},
+ {n:3,title:"Echo and shadowing",min:4},
+ {n:4,title:"Dictation",min:3},
+ {n:5,title:"Word pairs",min:2},
+ {n:6,title:"My mistakes",min:2},
+ {n:7,title:"Speaking",min:2}
+];
+var view=document.getElementById("view");
+var hasTTS=("speechSynthesis" in window)&&(typeof window.SpeechSynthesisUtterance!=="undefined");
+var storageOK=true,forceDay=null,goOn=false,shownDay=null,saveTimer=null,resetArmed=false;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function pad(n){return String(n).padStart(2,"0");}
+function fmt(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function today(){return fmt(new Date());}
+function niceDate(iso){var p=String(iso).split("-");var d=iso?new Date(+p[0],+p[1]-1,+p[2]):new Date();try{return d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}catch(e){return iso;}}
+function fresh(){return {v:1,start:today(),next:0,mode:{challenge:false,extras:[]},doneDates:[],lastDone:null,series:"",voice:DATA.meta.voice,days:{},mis:{},history:[]};}
+function load(){try{var raw=window.localStorage.getItem(DATA.meta.storageKey);if(raw){var o=JSON.parse(raw);if(o&&o.v===1)return o;}}catch(e){storageOK=false;}return null;}
+var S=load()||fresh();
+function save(){try{window.localStorage.setItem(DATA.meta.storageKey,JSON.stringify(S));storageOK=true;}catch(e){storageOK=false;}var el=document.getElementById("saved");if(el)el.textContent=savedText();}
+function saveSoon(){clearTimeout(saveTimer);saveTimer=setTimeout(save,400);}
+function savedText(){return storageOK?"Saved on this device.":"This browser does not save. Use the copy button before you close the page.";}
+function dstate(i){if(!S.days[i])S.days[i]={ans:{},rate:{},first:{},finished:null,times:0,mode:null,decision:null};return S.days[i];}
+function resetDay(i){var ds=dstate(i);ds.ans={};ds.rate={};ds.first={};ds.finished=null;ds.mode=null;ds.decision=null;}
+function prepDay(i){var ds=dstate(i);if(ds.finished&&ds.finished!==today())resetDay(i);if(!ds.mode||(i===S.next&&!Object.keys(ds.ans).length&&!Object.keys(ds.rate).length&&!ds.finished)){ds.mode=(i===S.next)?{challenge:!!S.mode.challenge,extras:(S.mode.extras||[]).slice(0,4)}:{challenge:false,extras:[]};}return ds;}
+function mstate(id){if(!S.mis[id])S.mis[id]={ok:0,err:0,streak:0};return S.mis[id];}
+function mstatus(id){var m=S.mis[id];if(!m||(m.ok+m.err)===0)return "todo";return m.streak>=3?"fixed":"work";}
+function openIds(){return DATA.mistakes.filter(function(m){var s=S.mis[m.id];return s&&s.err>0&&s.streak<3;}).map(function(m){return m.id;});}
+function fixedCount(){return DATA.mistakes.filter(function(m){return mstatus(m.id)==="fixed";}).length;}
+function daysDone(){var c=0;for(var i=0;i<N;i++){if(S.days[i]&&S.days[i].times>0)c++;}return c;}
+function streak(){var set={};S.doneDates.forEach(function(d){set[d]=1;});var d=new Date(),n=0;if(!set[fmt(d)])d.setDate(d.getDate()-1);while(set[fmt(d)]){n++;d.setDate(d.getDate()-1);}return n;}
+function drillList(i){var d=DATA.days[i],ds=dstate(i),list=d.drill.slice();((ds.mode&&ds.mode.extras)||[]).forEach(function(id){var m=MIS[id];if(!m)return;for(var j=0;j<m.items.length;j++){var ref=id+":"+j;if(list.indexOf(ref)<0){list.push(ref);break;}}});return list;}
+function drillItem(ref){var p=ref.split(":");var m=MIS[p[0]];return {m:m,it:m.items[+p[1]]};}
+function errs(i){var ds=dstate(i),o={l:0,d:0,p:0,m:0,total:0};Object.keys(ds.first).forEach(function(k){if(ds.first[k]===false){o[k.charAt(0)]++;o.total++;}});return o;}
+function rateCount(i,v){var ds=dstate(i),c=0;ACTS.forEach(function(a){if(v?ds.rate[a.n]===v:!!ds.rate[a.n])c++;});return c;}
+function norm(s){
+ s=String(s||"").toLowerCase().replace(/[‘’ʼ`]/g,"'");
+ [[/\b(do|did|does|is|was|would|could|should|have|has)nt\b/g,"$1 not"],[/\bcant\b/g,"can not"],[/\bwont\b/g,"will not"],[/\bcan't\b/g,"can not"],[/\bcannot\b/g,"can not"],[/\bwon't\b/g,"will not"],[/n't\b/g," not"],[/\bi'm\b/g,"i am"],[/'ll\b/g," will"],[/'ve\b/g," have"],[/'re\b/g," are"],[/\b(it|that|she|he|what|there)'s\b/g,"$1 is"],[/\bfavorite\b/g,"favourite"],[/\btheater\b/g,"theatre"],[/\bresume\b/g,"résumé"]].forEach(function(r){s=s.replace(r[0],r[1]);});
+ var nums={one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",ten:"10"};
+ s=s.replace(/[^a-z0-9é' ]+/g," ").replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/g,function(m){return nums[m];});
+ return s.replace(/'/g,"").replace(/\s+/g," ").trim();
+}
+function recLine(rec,n){var r=DATA.recordings[rec];for(var k=0;k<r.lines.length;k++){if(r.lines[k].n===n)return r.lines[k];}return null;}
+function unitWord(rec,cap){var u=DATA.recordings[rec].unit==="sentence"?"sentence":"line";return cap?u.charAt(0).toUpperCase()+u.slice(1):u;}
+function lineLabel(rec,l){var r=DATA.recordings[rec];var s=unitWord(rec,true)+" "+l.n+" of "+r.total;if(l.p)s+=", paragraph "+l.p;if(l.who)s+=" · "+l.who;if(l.part)s+=" · part of the line";return s;}
+function refLabel(rec,nums){return unitWord(rec,false)+(nums.length>1?"s ":" ")+nums.join(" and ");}
+function fr(html){return "<details class=\"fr\"><summary>Aide en français</summary><p lang=\"fr\">"+html+"</p></details>";}
+function sayBtns(text,normalOnly){var t=esc(String(text).replace(/\.\.\./g," "));var slow=normalOnly?"":"<button type=\"button\" class=\"mini\" data-act=\"say\" data-slow=\"1\" data-t=\""+t+"\" aria-label=\"Listen slowly. Synthetic voice.\">Slow</button>";return "<span class=\"say\">"+slow+"<button type=\"button\" class=\"mini\" data-act=\"say\" data-t=\""+t+"\" aria-label=\"Listen at normal speed. Synthetic voice.\">Normal</button></span>";}
+function synthNote(){return hasTTS?"<p class=\"synth\">Synthetic voice from your device. Not a recording. Voice: <button type=\"button\" class=\"mini\" data-act=\"voice\" id=\"voiceBtn\">"+voiceName()+"</button></p>":"<p class=\"synth\">Synthetic voice is not available in this browser. Try Chrome, Edge or Safari, or read the text aloud.</p>";}
+function voiceName(){return S.voice==="en-GB"?"British (tap to change)":"American (tap to change)";}
+function speak(text,slow){if(!hasTTS)return;try{var syn=window.speechSynthesis;syn.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=S.voice||"en-US";u.rate=slow?0.7:0.95;var vs=syn.getVoices()||[];var v=vs.filter(function(x){return x.lang&&x.lang.replace("_","-")===u.lang;})[0];if(v)u.voice=v;syn.speak(u);}catch(e){}}
+function rating(i,n){var ds=dstate(i);var h="<fieldset class=\"rate\"><legend>How was Section "+n+"?</legend>";[["easy","Easy"],["right","Right"],["hard","Hard"]].forEach(function(o){h+="<label><input type=\"radio\" name=\"r"+i+"_"+n+"\" id=\"r"+i+"_"+n+"_"+o[0]+"\" data-rate=\""+n+"\" value=\""+o[0]+"\""+(ds.rate[n]===o[0]?" checked":"")+"> "+o[1]+"</label>";});return h+"</fieldset>";}
+function actHead(a){return "<div class=\"acthead\"><span class=\"num\" aria-hidden=\"true\">"+a.n+"</span><h3 id=\"h"+a.n+"\">"+a.title+"</h3><span class=\"time\">"+a.min+" min</span></div>";}
+function todo(n,action,min){return "<p class=\"todo-line\"><strong>Section "+n+".</strong> "+action+" <strong>Time: "+min+" minutes.</strong></p>";}
+function recBox(rec){var r=DATA.recordings[rec];return "<div class=\"rec\"><p class=\"rectitle\">"+esc(r.title)+" <span class=\"chip\">"+r.level+"</span> <span class=\"chip\">British Council · human voices</span></p><div class=\"row\"><a class=\"btn primary\" href=\""+esc(r.url)+"\" target=\"_blank\" rel=\"noopener noreferrer\">Open the recording (new tab)</a></div><p class=\"small\">There are no time codes. Play the whole recording. The page has its own transcript: count the "+unitWord(rec,false)+"s to find a "+unitWord(rec,false)+" number.</p></div>";}
+function gapText(q,answer){var parts=String(q).split("___");return esc(parts[0])+(answer?"<mark>"+esc(answer)+"</mark>":"<span class=\"gap\" aria-label=\"blank\"></span>")+esc(parts[1]||"");}
+function fbQ(i,key,okHtml,noHtml){var ds=dstate(i),c=ds.ans[key+"c"];if(c==="ok")return "<div class=\"fb ok\" id=\"fb_"+key+"\" role=\"status\">"+okHtml+"</div>";if(c==="no")return "<div class=\"fb no\" id=\"fb_"+key+"\" role=\"status\">"+noHtml+"</div>";return "<div class=\"fb\" id=\"fb_"+key+"\" role=\"status\"></div>";}
+function mcq(i,key,qHtml,opts){var ds=dstate(i),h="<div class=\"opts\" role=\"radiogroup\" aria-label=\"Answers\">";opts.forEach(function(o,x){h+="<label><input type=\"radio\" name=\"q"+i+"_"+key+"\" id=\"q"+i+"_"+key+"_"+x+"\" data-k=\""+key+"\" value=\""+x+"\""+(ds.ans[key]===x?" checked":"")+"> <span>"+esc(o)+"</span></label>";});return "<p class=\"qt\" id=\"qt_"+key+"\">"+qHtml+"</p>"+h+"</div>";}
+function listenOk(i,n){var d=DATA.days[i],q=d.questions[n];return "Right. Answer: "+esc(q.opts[q.a])+". <span class=\"plain\">You can check it in "+refLabel(d.rec,q.ref)+" of the transcript.</span>";}
+function listenNo(i,n){var d=DATA.days[i],q=d.questions[n];return "Not yet. <span class=\"plain\">Listen again to "+refLabel(d.rec,q.ref)+" and try again.</span>";}
+function drillOk(ref){var x=drillItem(ref);return "Right. <span class=\"plain\">"+gapText(x.it.q,x.it.opts[x.it.a])+"</span>";}
+function drillNo(ref){var x=drillItem(ref);return "Not yet. Try again. "+fr(esc(x.m.fr));}
+function dictFb(i,n){var d=DATA.days[i],ds=dstate(i),key="d"+n,c=ds.ans[key+"c"],t=d.dictation[n].t;if(c==="ok")return "<div class=\"fb ok\" id=\"fb_"+key+"\" role=\"status\">Perfect. <span class=\"plain\">"+esc(t)+"</span></div>";if(c==="no")return "<div class=\"fb no\" id=\"fb_"+key+"\" role=\"status\">Compare, then listen one more time. <span class=\"plain\">You: "+esc(ds.ans[key]||"")+"</span><span class=\"plain\">Correct: "+esc(t)+"</span></div>";return "<div class=\"fb\" id=\"fb_"+key+"\" role=\"status\"></div>";}
+function pairOpts(d){return d.pairs.map(function(p){return p[1];}).slice().sort();}
+function pairRes(i,n){var ds=dstate(i),c=ds.ans["p"+n+"c"];if(c==="ok")return "<span class=\"res ok\" id=\"pr"+n+"\" aria-label=\"right\">✓</span>";if(c==="no")return "<span class=\"res no\" id=\"pr"+n+"\" aria-label=\"wrong\">✗</span>";return "<span class=\"res\" id=\"pr"+n+"\"></span>";}
+function finishLine(i){var c=rateCount(i);return c>=ACTS.length?"All 7 sections are rated. You can finish the day.":"Rate all 7 sections first: "+c+" of 7 done.";}
+function decisionText(i){var ds=dstate(i),e=errs(i),hard=rateCount(i,"hard"),easy=rateCount(i,"easy"),next=DATA.days[i+1],t="";
+ if(ds.decision==="extra")t="Extra practice saved."+(S.next<N?" Your next day is still Day "+(S.next+1)+".":"");
+ else if(ds.decision==="repeat")t="Next time: Day "+(i+1)+" again. Today was hard ("+hard+" hard, "+e.total+" errors). Same day, fresh ears.";
+ else if(ds.decision==="end")t="You finished the 12 days. Send your answers to Stephen and choose a day to repeat in \"12 days\".";
+ else if(ds.decision==="up")t="Next time: Day "+(i+2)+", one step up. Dictation at normal speed. Shadowing without the text first.";
+ else t="Next time: Day "+(i+2)+(next?" ("+next.title+")":"")+".";
+ var open=openIds();if(ds.decision!=="end"&&open.length)t+=" Extra questions on: "+open.map(function(id){return MIS[id].label;}).join(", ")+".";
+ return t;}
+function resultBox(i){var ds=dstate(i);if(!ds.finished)return "";var e=errs(i);return "<div class=\"result\" id=\"result\" role=\"status\"><p><strong>Day "+(i+1)+" is done. Well done.</strong></p><p>Errors: "+e.total+" (listening "+e.l+", dictation "+e.d+", word pairs "+e.p+", my mistakes "+e.m+"). Easy: "+rateCount(i,"easy")+". Hard: "+rateCount(i,"hard")+".</p><p>"+esc(decisionText(i))+"</p></div>";}
+function outBox(){return "<div class=\"out\" id=\"out\" hidden><p id=\"outmsg\" role=\"status\"></p><p id=\"outmail\" hidden><a class=\"btn primary\" id=\"mailLink\" href=\"mailto:"+esc(DATA.meta.email)+"\">Open the email to Stephen</a></p><label for=\"outtxt\" class=\"small\">Your text. You can copy it and paste it in an email or a file.</label><textarea id=\"outtxt\" readonly rows=\"8\"></textarea><div class=\"row\"><button type=\"button\" class=\"btn\" data-act=\"copyout\">Copy the text</button></div></div>";}
+function dayHTML(i){
+ var d=DATA.days[i],ds=prepDay(i),ch=ds.mode.challenge,rec=d.rec,r=DATA.recordings[rec],h="";
+ var chips="<span class=\"chip\">Day "+pad(i+1)+" of "+N+"</span><span class=\"chip\">about 20 minutes</span><span class=\"chip\">"+esc(r.title)+" · "+r.level+"</span>";
+ if(ch)chips+="<span class=\"chip up\">One step up</span>";
+ if(ds.mode.extras.length)chips+="<span class=\"chip up\">Extra mistakes drill</span>";
+ if(ds.times>0)chips+="<span class=\"chip ok\">Done "+ds.times+" time"+(ds.times>1?"s":"")+"</span>";
+ h+="<section class=\"card dayhead\" aria-labelledby=\"dayTitle\"><div class=\"chips\">"+chips+"</div><h2 id=\"dayTitle\">"+esc(d.title)+"</h2><div class=\"why\"><p class=\"label\">Why this day</p><p>"+esc(d.why)+"</p>"+fr(esc(d.whyFr))+"</div><p class=\"small\" id=\"saved\">"+savedText()+"</p></section>";
+ /* 1 phrases */
+ h+="<section class=\"card act\" aria-labelledby=\"h1\">"+actHead(ACTS[0])+todo(1,"Listen to each phrase. Say it aloud 3 times. Tick it.",3)+synthNote()+"<ul class=\"list\">";
+ d.phrases.forEach(function(p,x){var k="ph"+x;h+="<li class=\"item\"><div class=\"phrase\"><span class=\"en\">"+esc(p.en)+(p.tag?"<br><span class=\"tag\">"+esc(p.tag)+"</span>":"")+"</span>"+(hasTTS?sayBtns(p.en):"")+"<label class=\"tick\"><input type=\"checkbox\" id=\"c"+i+"_"+k+"\" data-k=\""+k+"\""+(ds.ans[k]?" checked":"")+"> said 3 times</label></div>"+fr(esc(p.fr))+"</li>";});
+ h+="</ul>"+fr("Écoutez chaque phrase. Répétez-la 3 fois à voix haute, puis cochez-la. La voix est une voix de synthèse de votre appareil, pas un enregistrement.")+rating(i,1)+"</section>";
+ /* 2 listening */
+ h+="<section class=\"card act\" aria-labelledby=\"h2\">"+actHead(ACTS[1])+todo(2,"Open the recording in a new tab. Play all of it one time. Do not read. Then answer the 3 questions here.",4)+"<p>"+esc(d.listenNote)+"</p>"+recBox(rec);
+ d.questions.forEach(function(q,x){var key="l"+x;h+="<div class=\"q item\">"+mcq(i,key,(x+1)+". "+esc(q.q),q.opts)+"<div class=\"row\"><button type=\"button\" class=\"btn\" data-act=\"checkl\" data-n=\""+x+"\">Check</button></div>"+fbQ(i,key,listenOk(i,x),listenNo(i,x))+"</div>";});
+ h+=fr("Ouvrez l'enregistrement dans un nouvel onglet. Écoutez tout une fois, sans lire. Répondez ensuite aux 3 questions ici. D'abord le sens global, le texte seulement à la fin.")+rating(i,2)+"</section>";
+ /* 3 shadowing */
+ h+="<section class=\"card act\" aria-labelledby=\"h3\">"+actHead(ACTS[2])+todo(3,"Human voice only. Play the recording again. Echo: stop after the "+unitWord(rec,false)+" and repeat it. Shadow: play it again and speak with the voice, at the same time. Do each "+unitWord(rec,false)+" 2 times.",4)+"<div class=\"row\"><a class=\"btn\" href=\""+esc(r.url)+"\" target=\"_blank\" rel=\"noopener noreferrer\">Open \""+esc(r.title)+"\" (new tab)</a></div><ul class=\"list\">";
+ d.shadow.forEach(function(n,x){var l=recLine(rec,n),k="sh"+x;if(!l)return;var txt="<p class=\"linetxt\">"+esc(l.t)+"</p>";if(ch)txt="<details class=\"more\"><summary>Show the text (try without it first)</summary>"+txt+"</details>";h+="<li class=\"item\"><p class=\"lineref\">"+esc(lineLabel(rec,l))+"</p>"+txt+"<label class=\"tick\"><input type=\"checkbox\" id=\"c"+i+"_"+k+"\" data-k=\""+k+"\""+(ds.ans[k]?" checked":"")+"> echo 2 times, shadow 2 times</label></li>";});
+ h+="</ul>"+fr("Voix humaine uniquement, jamais la voix de synthèse. Écho : mettez sur pause après la phrase et répétez-la. Shadowing : rejouez la phrase et parlez en même temps que la voix. Il n'y a pas de minutage : repérez la phrase grâce à son numéro dans la transcription de la page British Council.")+rating(i,3)+"</section>";
+ /* 4 dictation */
+ h+="<section class=\"card act\" aria-labelledby=\"h4\">"+actHead(ACTS[3])+todo(4,"Listen, write the sentence, press Check. 3 sentences."+(ch?" Normal speed today.":""),3)+synthNote()+"<ul class=\"list dict\">";
+ d.dictation.forEach(function(it,x){var key="d"+x,src=it.n?"From "+unitWord(rec,false)+" "+it.n+" of today's recording, read by the synthetic voice":"From your phrases";var play=hasTTS?sayBtns(it.t,ch):"<button type=\"button\" class=\"mini\" data-act=\"peek\" data-n=\""+x+"\">Show for 5 seconds</button><span id=\"peek"+x+"\" class=\"linetxt\" hidden>"+esc(it.t)+"</span>";h+="<li class=\"item\"><p class=\"lineref\">Sentence "+(x+1)+" · "+src+"</p><div class=\"row\">"+play+"</div><label class=\"small\" for=\"t"+i+"_"+key+"\">Write what you hear</label><input type=\"text\" id=\"t"+i+"_"+key+"\" data-k=\""+key+"\" value=\""+esc(ds.ans[key]||"")+"\" autocomplete=\"off\" autocapitalize=\"sentences\" spellcheck=\"false\" lang=\"en\"><div class=\"row\"><button type=\"button\" class=\"btn\" data-act=\"checkd\" data-n=\""+x+"\">Check</button></div>"+dictFb(i,x)+"</li>";});
+ h+="</ul>"+fr("Dictée avec la voix de synthèse de votre appareil (ce n'est pas un enregistrement). Écoutez, écrivez la phrase, puis appuyez sur Check. Les majuscules et la ponctuation ne comptent pas.")+rating(i,4)+"</section>";
+ /* 5 pairs */
+ var po=pairOpts(d);
+ h+="<section class=\"card act\" aria-labelledby=\"h5\">"+actHead(ACTS[4])+todo(5,"Choose the partner for each word, then press Check. S = same meaning. F = same family.",2)+"<div class=\"list\">";
+ d.pairs.forEach(function(p,x){var key="p"+x;h+="<div class=\"pair\"><label class=\"a\" for=\"s"+i+"_"+key+"\">"+esc(p[0])+"<span class=\"kind\">"+(p[2]==="S"?"S · same meaning":"F · same family")+"</span></label><select id=\"s"+i+"_"+key+"\" data-k=\""+key+"\"><option value=\"\">Choose</option>"+po.map(function(o){return "<option"+(ds.ans[key]===o?" selected":"")+">"+esc(o)+"</option>";}).join("")+"</select>"+pairRes(i,x)+"</div>";});
+ h+="</div><div class=\"row\"><button type=\"button\" class=\"btn\" data-act=\"checkp\">Check</button></div><div class=\"fb\" id=\"fb_p\" role=\"status\"></div>"+fr("Choisissez le partenaire de chaque mot, puis appuyez sur Check. S = même sens (synonyme). F = même famille de mots (par exemple un verbe et son nom).")+rating(i,5)+"</section>";
+ /* 6 mistakes */
+ var dl=drillList(i),base=d.drill.length;
+ h+="<section class=\"card act\" aria-labelledby=\"h6\">"+actHead(ACTS[5])+todo(6,"These forms come from your own class mistakes. Choose the right form, then press Check.",2);
+ dl.forEach(function(ref,x){var o=drillItem(ref),key="m"+x;h+="<div class=\"q item\"><p class=\"lineref\">"+esc(o.m.label)+(x>=base?" · extra question":"")+"</p>"+mcq(i,key,gapText(o.it.q,ds.ans[key+"c"]==="ok"?o.it.opts[o.it.a]:null),o.it.opts)+"<div class=\"row\"><button type=\"button\" class=\"btn\" data-act=\"checkm\" data-n=\""+x+"\">Check</button></div>"+fbQ(i,key,drillOk(ref),drillNo(ref))+"</div>";});
+ h+=fr("Ces formes viennent de vos propres erreurs en cours. Choisissez la bonne forme, puis appuyez sur Check. L'explication en français s'ouvre après une erreur.")+rating(i,6)+"</section>";
+ /* 7 speaking */
+ var sp=d.speak;
+ h+="<section class=\"card act\" aria-labelledby=\"h7\">"+actHead(ACTS[6])+todo(7,esc(sp.task),2);
+ h+="<p><strong>Self-check after you speak:</strong></p><ul class=\"list\">";
+ sp.checks.forEach(function(c,x){var k="sc"+x;h+="<li><label class=\"tick\"><input type=\"checkbox\" id=\"c"+i+"_"+k+"\" data-k=\""+k+"\""+(ds.ans[k]?" checked":"")+"> "+esc(c)+"</label></li>";});
+ h+="</ul><details class=\"more\"><summary>Show a model answer</summary><p>"+esc(sp.model)+"</p></details><div><label for=\"note"+i+"\" class=\"small\">Notes for Stephen (optional): words, questions</label><textarea id=\"note"+i+"\" data-k=\"note\" lang=\"en\">"+esc(ds.ans.note||"")+"</textarea></div>"+fr(esc(sp.fr)+" Ensuite, cochez ce que vous avez réussi. La case de notes est facultative.")+rating(i,7)+"</section>";
+ /* small optional extra */
+ if(DATA.side){var sd=DATA.side,sr=DATA.recordings[sd.rec];h+="<section class=\"card act\"><details class=\"more\"><summary>"+esc(sd.title)+"</summary><div class=\"stack\"><p>"+esc(sd.text)+"</p><div><label for=\"seriesName\"><strong>My series</strong> (you choose the name)</label><input type=\"text\" id=\"seriesName\" data-series=\"1\" value=\""+esc(S.series||"")+"\" autocomplete=\"off\"></div>"+(sr?"<p class=\"small\">"+esc(sd.recNote)+" <a href=\""+esc(sr.url)+"\" target=\"_blank\" rel=\"noopener noreferrer\">"+esc(sr.title)+" ("+sr.level+", British Council, new tab)</a>. No time codes: play the whole recording.</p>":"")+fr(esc(sd.fr))+"</div></details></section>";}
+ /* finish */
+ h+="<section class=\"card act finish\" aria-labelledby=\"hf\"><h3 id=\"hf\">End of Day "+(i+1)+"</h3><p><strong>Homework.</strong> "+esc(d.homework)+"</p>"+fr(esc(d.homeworkFr))+"<p id=\"finmsg\" role=\"status\">"+finishLine(i)+"</p><div class=\"row\"><button type=\"button\" class=\"btn dark\" data-act=\"finish\" id=\"finBtn\">Finish Day "+(i+1)+"</button></div><div id=\"resultWrap\">"+resultBox(i)+"</div><div class=\"row\"><button type=\"button\" class=\"btn primary\" data-act=\"email\">Copy my answers and open an email to Stephen</button><button type=\"button\" class=\"btn\" data-act=\"download\">Download all my progress (.txt)</button><button type=\"button\" class=\"btn\" data-act=\"print\">Print / PDF</button></div><p class=\"small\">Nothing is sent automatically. You press Send in your own email. Stephen's address: "+esc(DATA.meta.email)+"</p>"+fr("Rien n'est envoyé automatiquement. Le bouton copie vos réponses du jour et ouvre un e-mail pour Stephen : c'est vous qui appuyez sur Envoyer. Si l'e-mail ne s'ouvre pas, collez le texte copié dans un message à l'adresse ci-dessus.")+outBox()+"</section>";
+ return h;
+}
+function dateHead(i){var extra=(forceDay!=null&&forceDay!==S.next)?"<div class=\"banner\"><span>You opened Day "+(i+1)+" from the list.</span><button type=\"button\" class=\"btn\" data-act=\"backtoday\">Back to today's day</button></div>":"";return "<div><p class=\"kicker\">"+esc(niceDate(today()))+" · Next class with Stephen: "+esc(DATA.profile.nextClass)+"</p></div>"+extra;}
+function viewToday(){
+ var t=today(),i;shownDay=null;
+ if(forceDay!=null)i=forceDay;
+ else if(S.next>=N){return "<p class=\"kicker\">"+esc(niceDate(t))+"</p><section class=\"card act\"><h2>You finished the 12 days</h2><p>Well done, "+esc(DATA.meta.student)+". Days done: "+daysDone()+" of "+N+". Mistakes fixed: "+fixedCount()+" of "+DATA.mistakes.length+".</p><p>Next: send your progress to Stephen, then repeat the day you want in \"12 days\". Stephen adds new days after your class.</p><div class=\"row\"><a class=\"btn primary\" href=\"#progress\">See my progress</a><a class=\"btn\" href=\"#days\">Open the 12 days</a></div></section>";}
+ else if(S.lastDone===t&&!goOn){var last=S.history.length?S.history[S.history.length-1]:null,nx=DATA.days[S.next];return "<p class=\"kicker\">"+esc(niceDate(t))+" · Next class with Stephen: "+esc(DATA.profile.nextClass)+"</p><section class=\"card act\"><h2>Done for today</h2>"+(last?"<p>"+esc(last.next)+"</p>":"")+"<p>Come back tomorrow for Day "+(S.next+1)+": "+esc(nx.title)+". A little every day is better than a lot one day.</p>"+fr("C'est fini pour aujourd'hui. Revenez demain : un peu chaque jour vaut mieux que beaucoup en une fois. Vous pouvez aussi continuer maintenant si vous avez le temps.")+"<div class=\"row\"><button type=\"button\" class=\"btn\" data-act=\"nextnow\">Start Day "+(S.next+1)+" now</button>"+(last?"<button type=\"button\" class=\"btn\" data-act=\"openday\" data-n=\""+(last.day-1)+"\">See today's answers</button>":"")+"<a class=\"btn\" href=\"#progress\">See my progress</a></div></section>";}
+ else i=S.next;
+ shownDay=i;var html=dateHead(i)+dayHTML(i);save();return html;
+}
+function viewDays(){
+ var h="<div><h2>The 12 days</h2><p class=\"small\">Written for your work goal: the job ad, the application, the interview, the phone, meetings, small talk, asking for clarification. The days go up slowly. Days 9 to 12 use B1 recordings.</p></div><div class=\"bank\">";
+ DATA.days.forEach(function(d,i){var ds=S.days[i],r=DATA.recordings[d.rec];var st=(ds&&ds.times>0)?"<span class=\"chip ok\">Done "+ds.times+" time"+(ds.times>1?"s":"")+"</span>":(i===S.next?"<span class=\"chip up\">Next</span>":"<span class=\"chip todo\">To do</span>");var forms=[];d.drill.forEach(function(ref){var l=MIS[ref.split(":")[0]].label;if(forms.indexOf(l)<0)forms.push(l);});
+  h+="<section class=\"card bankcard\"><p class=\"bankno\" aria-hidden=\"true\">"+pad(i+1)+"</p><div class=\"body\"><h3>Day "+(i+1)+": "+esc(d.title)+"</h3><div class=\"chips\">"+st+"<span class=\"chip\">"+esc(r.title)+" · "+r.level+"</span></div><p class=\"small\"><strong>Why:</strong> "+esc(d.why)+"</p><p class=\"small\"><strong>My mistakes:</strong> "+esc(forms.join(", "))+"</p><div class=\"row\"><button type=\"button\" class=\"btn\" data-act=\"openday\" data-n=\""+i+"\">Open Day "+(i+1)+"</button></div></div></section>";});
+ return h+"</div>";
+}
+function viewProgress(){
+ var h="<div><h2>My progress</h2><p class=\"small\" id=\"saved\">"+savedText()+" Your answers stay in this browser. Nothing is sent automatically.</p></div>";
+ h+="<div class=\"tiles\"><div class=\"tile\"><span class=\"big\">"+daysDone()+" / "+N+"</span><span class=\"lab\">days done</span></div><div class=\"tile\"><span class=\"big\">"+streak()+"</span><span class=\"lab\">days in a row</span></div><div class=\"tile\"><span class=\"big\">"+fixedCount()+" / "+DATA.mistakes.length+"</span><span class=\"lab\">mistakes fixed</span></div></div>";
+ h+="<section class=\"card act\"><h3>My mistakes</h3><p class=\"small\">Fixed = right 3 times in a row at the first try.</p><div class=\"scroll\"><table><thead><tr><th scope=\"col\">Form</th><th scope=\"col\">Status</th><th scope=\"col\">Right</th><th scope=\"col\">Wrong</th></tr></thead><tbody>";
+ DATA.mistakes.forEach(function(m){var s=S.mis[m.id]||{ok:0,err:0},st=mstatus(m.id);h+="<tr><th scope=\"row\"><mark>"+esc(m.label)+"</mark></th><td>"+(st==="fixed"?"<span class=\"chip ok\">Fixed</span>":st==="work"?"<span class=\"chip up\">In progress</span>":"<span class=\"chip todo\">Not started</span>")+"</td><td>"+s.ok+"</td><td>"+s.err+"</td></tr>";});
+ h+="</tbody></table></div></section>";
+ h+="<section class=\"card act\"><h3>My days</h3>";
+ if(!S.history.length)h+="<p>No day finished yet. Start with Day 1 in \"Today\".</p>";
+ else{h+="<div class=\"scroll\"><table><thead><tr><th scope=\"col\">Date</th><th scope=\"col\">Day</th><th scope=\"col\">Errors</th><th scope=\"col\">Hard</th><th scope=\"col\">Next</th></tr></thead><tbody>";S.history.slice().reverse().forEach(function(x){h+="<tr><td>"+esc(x.date)+"</td><td>Day "+x.day+"</td><td>"+x.errors+"</td><td>"+x.hard+"</td><td>"+esc(x.next)+"</td></tr>";});h+="</tbody></table></div>";}
+ h+="</section>";
+ h+="<section class=\"card act\"><h3>Keep a copy</h3><div class=\"row\"><button type=\"button\" class=\"btn primary\" data-act=\"download\">Download all my progress (.txt)</button><button type=\"button\" class=\"btn\" data-act=\"emailall\">Copy all and open an email to Stephen</button><button type=\"button\" class=\"btn\" data-act=\"print\">Print / PDF</button></div><p class=\"small\">Stephen's address: "+esc(DATA.meta.email)+"</p>"+fr("Téléchargez tout votre suivi en fichier .txt, ou copiez-le et ouvrez un e-mail pour Stephen. Rien n'est envoyé automatiquement.")+outBox()+"<div class=\"row noprint\"><button type=\"button\" class=\"btn\" data-act=\"reset\" id=\"resetBtn\">Reset all my progress</button></div></section>";
+ return h;
+}
+function viewAdapts(){
+ return "<div><h2>How this adapts</h2><p class=\"small\">The 12 days follow your work goal, from the job ad to your first weeks in a new job. After each section you choose Easy, Right or Hard. The page also counts your errors. Then it chooses your next day, so you get ready for work in English at your own speed.</p></div><section class=\"card act\"><ol class=\"rules\"><li><strong>Repeat.</strong> Hard on 3 sections or more, or 6 errors or more: you do the same day again. If not, you go to the next day.</li><li><strong>Extra mistakes drill.</strong> A wrong answer in \"My mistakes\": the next day adds one extra question on that form, until you are right 3 times in a row.</li><li><strong>Move up.</strong> Easy on 5 sections or more, with 0 or 1 error: the next day has dictation at normal speed and shadowing without the text first.</li></ol>"+fr("Les 12 jours suivent votre objectif professionnel, de l'offre d'emploi aux premières semaines dans un nouveau poste. Après chaque section, vous choisissez Easy (facile), Right (bien) ou Hard (difficile). La page compte aussi vos erreurs. 1. Difficile sur 3 sections ou plus, ou 6 erreurs ou plus : vous refaites le même jour. Sinon, jour suivant. 2. Une erreur dans « My mistakes » : le jour suivant ajoute une question sur cette forme, jusqu'à 3 bonnes réponses de suite. 3. Facile sur 5 sections ou plus, avec 0 ou 1 erreur : le jour suivant, dictée à vitesse normale et shadowing d'abord sans le texte.")+"</section><section class=\"card act\"><h3>Your 20 minutes</h3><div class=\"scroll\"><table><thead><tr><th scope=\"col\">Section</th><th scope=\"col\">What you do</th><th scope=\"col\">Time</th><th scope=\"col\">Voice</th></tr></thead><tbody><tr><td>1</td><td>6 essential phrases for work</td><td>3 min</td><td>Synthetic</td></tr><tr><td>2</td><td>Listening to a work or everyday recording, 3 questions</td><td>4 min</td><td>Human recording</td></tr><tr><td>3</td><td>Echo and shadowing</td><td>4 min</td><td>Human recording</td></tr><tr><td>4</td><td>Dictation, 3 sentences</td><td>3 min</td><td>Synthetic</td></tr><tr><td>5</td><td>5 word pairs from job and office vocabulary</td><td>2 min</td><td>None</td></tr><tr><td>6</td><td>My mistakes</td><td>2 min</td><td>None</td></tr><tr><td>7</td><td>Speaking for a work situation, and self-check</td><td>2 min</td><td>You</td></tr></tbody></table></div><p class=\"small\">Your series is a small optional extra at the end of each day. It is not rated and not counted.</p></section>";
+}
+function viewVersion(){
+ var m=DATA.meta,h="<div><h2>Version and changes</h2><p class=\"small\">Version "+esc(m.version)+" · "+esc(m.date)+" · Level "+esc(DATA.profile.level)+" · This page is a living document. Stephen updates it after each class.</p></div><section class=\"card act\"><h3>Changelog</h3>";
+ m.changelog.forEach(function(c){h+="<div><p><strong>Version "+esc(c.v)+"</strong> · "+esc(c.date)+"</p><ul class=\"plain\">"+c.items.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>";});
+ h+="</section><section class=\"card act\"><h3>Recordings used</h3><p class=\"small\">Real human recordings on public British Council pages. No audio is stored here. No time codes exist.</p><ul class=\"plain\">";
+ Object.keys(DATA.recordings).forEach(function(k){var r=DATA.recordings[k],days=[];DATA.days.forEach(function(d,i){if(d.rec===k)days.push(i+1);});h+="<li><a href=\""+esc(r.url)+"\" target=\"_blank\" rel=\"noopener noreferrer\">"+esc(r.title)+"</a> ("+r.level+") · "+(days.length?"Day"+(days.length>1?"s ":" ")+days.join(" and "):"optional extra")+"</li>";});
+ h+="</ul></section>";
+ return h;
+}
+function dayReport(i){
+ var d=DATA.days[i],ds=dstate(i),e=errs(i),L=[];
+ L.push(DATA.meta.student+" | Day "+(i+1)+": "+d.title+" | "+(ds.finished||today()));
+ L.push("Recording: "+DATA.recordings[d.rec].title+" ("+DATA.recordings[d.rec].level+")");
+ L.push("Ratings: "+ACTS.map(function(a){return a.n+" "+a.title+" = "+(ds.rate[a.n]||"no rating");}).join("; "));
+ L.push("Errors: "+e.total+" (listening "+e.l+", dictation "+e.d+", word pairs "+e.p+", my mistakes "+e.m+")");
+ L.push("Phrases said: "+d.phrases.filter(function(p,x){return ds.ans["ph"+x];}).length+" of "+d.phrases.length);
+ d.questions.forEach(function(q,x){var a=ds.ans["l"+x];L.push("Listening "+(x+1)+": "+(a==null?"no answer":q.opts[a])+(ds.first["l"+x]===false?" (wrong at first)":""));});
+ L.push("Shadowing lines done: "+d.shadow.filter(function(n,x){return ds.ans["sh"+x];}).length+" of "+d.shadow.length);
+ d.dictation.forEach(function(it,x){L.push("Dictation "+(x+1)+": "+(ds.ans["d"+x]||"no answer")+(ds.first["d"+x]===false?" (not exact at first. Correct: "+it.t+")":""));});
+ d.pairs.forEach(function(p,x){L.push("Pair "+(x+1)+": "+p[0]+" = "+(ds.ans["p"+x]||"no answer")+(ds.first["p"+x]===false?" (wrong at first)":""));});
+ drillList(i).forEach(function(ref,x){var o=drillItem(ref),a=ds.ans["m"+x];L.push("My mistakes, "+o.m.label+": "+(a==null?"no answer":o.it.opts[a])+(ds.first["m"+x]===false?" (wrong at first)":""));});
+ L.push("Speaking self-check: "+d.speak.checks.filter(function(c,x){return ds.ans["sc"+x];}).length+" of "+d.speak.checks.length);
+ if(S.series)L.push("My series (optional extra): "+S.series);
+ if(ds.ans.note)L.push("Notes for Stephen: "+ds.ans.note);
+ if(ds.finished)L.push(decisionText(i));
+ return L.join("\n");
+}
+function fullReport(){
+ var L=[];
+ L.push(DATA.meta.student+" | Daily practice | version "+DATA.meta.version+" | "+today());
+ L.push("Goal: "+DATA.profile.goal);
+ L.push("Days done: "+daysDone()+" of "+N+" | Days in a row: "+streak()+" | Mistakes fixed: "+fixedCount()+" of "+DATA.mistakes.length);
+ if(S.series)L.push("My series (optional extra): "+S.series);
+ L.push("");L.push("MY MISTAKES");
+ DATA.mistakes.forEach(function(m){var s=S.mis[m.id]||{ok:0,err:0};L.push(m.label+": "+mstatus(m.id).replace("todo","not started").replace("work","in progress")+" (right "+s.ok+", wrong "+s.err+")");});
+ L.push("");L.push("MY DAYS");
+ if(!S.history.length)L.push("No day finished yet.");
+ S.history.forEach(function(x){L.push("");L.push(x.report);});
+ for(var i=0;i<N;i++){var ds=S.days[i];if(ds&&!ds.finished&&Object.keys(ds.ans).length){L.push("");L.push("IN PROGRESS");L.push(dayReport(i));}}
+ return L.join("\n");
+}
+function showOut(text,msg,mail,subject){
+ var out=document.getElementById("out");if(!out)return;out.hidden=false;
+ document.getElementById("outtxt").value=text;document.getElementById("outmsg").textContent=msg;
+ var pm=document.getElementById("outmail");pm.hidden=!mail;
+ if(mail){var body=text.length>1500?text.slice(0,1500)+"\n[...] The full text is copied: paste it here.":text;document.getElementById("mailLink").href="mailto:"+DATA.meta.email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
+}
+function copyText(text,done){
+ function fallback(){try{var ta=document.getElementById("outtxt");ta.focus();ta.select();var ok=document.execCommand("copy");done(!!ok);}catch(e){done(false);}}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){done(true);},fallback);}else fallback();}catch(e){fallback();}
+}
+function doEmail(text,subject){
+ showOut(text,"Preparing your text...",true,subject);
+ copyText(text,function(ok){document.getElementById("outmsg").textContent=(ok?"Your answers are copied. ":"Copy did not work: select the text below and copy it. ")+"If no email opens, press \"Open the email to Stephen\" or write to "+DATA.meta.email+" and paste the text. Nothing is sent until you press Send.";});
+ try{var a=document.getElementById("mailLink");a.click();}catch(e){}
+}
+function doDownload(){
+ var text=fullReport(),name="belinda-progress-"+today()+".txt";
+ showOut(text,"Preparing your file...",false,"");
+ function viaBlob(){try{var b=new Blob([text],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},2000);}catch(e){}document.getElementById("outmsg").textContent="Your file is "+name+". If no file appears, copy the text below and paste it in a note or an email.";}
+ try{if(window.claude&&typeof window.claude.use==="function"){window.claude.use("downloads").then(function(dl){if(dl&&dl.save){return dl.save({filename:name,data:text}).then(function(){document.getElementById("outmsg").textContent="Your file is "+name+".";});}viaBlob();}).catch(viaBlob);}else viaBlob();}catch(e){viaBlob();}
+}
+function doPrint(){var open=[];document.querySelectorAll("details").forEach(function(d){if(!d.open){d.open=true;open.push(d);}});try{window.print();}catch(e){}setTimeout(function(){open.forEach(function(d){d.open=false;});},800);var out=document.getElementById("out");if(out){out.hidden=false;document.getElementById("outmail").hidden=true;document.getElementById("outmsg").textContent="If no print window opens, use the Print menu of your browser (Ctrl+P or Cmd+P).";}}
+function setFb(key,cls,html){var el=document.getElementById("fb_"+key);if(!el)return;el.className="fb"+(cls?" "+cls:"");el.innerHTML=html;}
+function curDay(){return shownDay==null?N:shownDay;}
+function updateFinish(i){var el=document.getElementById("finmsg");if(el)el.textContent=finishLine(i);}
+function finishDay(i){
+ var ds=dstate(i);
+ if(rateCount(i)<ACTS.length){var el=document.getElementById("finmsg");el.textContent=finishLine(i);el.className="fb no";return;}
+ if(ds.finished)return;
+ var e=errs(i),hard=rateCount(i,"hard"),easy=rateCount(i,"easy"),t=today();
+ var sched=(i===S.next);
+ if(!sched){ds.decision="extra";S.mode={challenge:!!S.mode.challenge,extras:openIds()};}
+ else if(hard>=3||e.total>=6){ds.decision="repeat";S.next=i;S.mode={challenge:false,extras:openIds()};}
+ else{var up=(easy>=5&&e.total<=1);S.next=i+1;S.mode={challenge:up,extras:openIds()};ds.decision=(i+1>=N)?"end":(up?"up":"next");}
+ ds.finished=t;ds.times=(ds.times||0)+1;
+ if(S.doneDates.indexOf(t)<0)S.doneDates.push(t);
+ if(sched)S.lastDone=t;
+ S.history.push({day:i+1,date:t,errors:e.total,hard:hard,easy:easy,next:decisionText(i),report:dayReport(i)});
+ save();
+ document.getElementById("resultWrap").innerHTML=resultBox(i);
+ var fm=document.getElementById("finmsg");fm.className="";fm.textContent="Day "+(i+1)+" is saved.";
+ var r=document.getElementById("result");if(r){r.setAttribute("tabindex","-1");r.focus();}
+}
+view.addEventListener("change",function(ev){
+ var t=ev.target,i=curDay();if(!t||i>=N)return;
+ if(t.dataset.rate){dstate(i).rate[t.dataset.rate]=t.value;save();updateFinish(i);return;}
+ if(t.dataset.k){var ds=dstate(i),k=t.dataset.k;if(t.type==="radio")ds.ans[k]=+t.value;else if(t.type==="checkbox")ds.ans[k]=t.checked;else ds.ans[k]=t.value;save();}
+});
+view.addEventListener("input",function(ev){
+ var t=ev.target,i=curDay();if(!t)return;
+ if(t.dataset.series){S.series=t.value;saveSoon();return;}
+ if(t.dataset.k&&(t.type==="text"||t.tagName==="TEXTAREA")&&i<N){dstate(i).ans[t.dataset.k]=t.value;saveSoon();}
+});
+view.addEventListener("click",function(ev){
+ var b=ev.target.closest("[data-act]");if(!b)return;
+ var act=b.dataset.act,i=curDay(),n=+b.dataset.n,ds,key,d;
+ if(act==="say"){speak(b.dataset.t,!!b.dataset.slow);return;}
+ if(act==="voice"){S.voice=S.voice==="en-GB"?"en-US":"en-GB";save();document.querySelectorAll("[data-act=\"voice\"]").forEach(function(x){x.textContent=voiceName();});return;}
+ if(act==="peek"){var pk=document.getElementById("peek"+n);pk.hidden=false;setTimeout(function(){pk.hidden=true;},5000);return;}
+ if(act==="openday"){forceDay=n;if(location.hash!=="#today")location.hash="#today";else render();window.scrollTo(0,0);return;}
+ if(act==="backtoday"){forceDay=null;render();window.scrollTo(0,0);return;}
+ if(act==="nextnow"){goOn=true;forceDay=null;if(S.next<N&&dstate(S.next).finished)resetDay(S.next);render();window.scrollTo(0,0);return;}
+ if(act==="copyout"){copyText(document.getElementById("outtxt").value,function(ok){document.getElementById("outmsg").textContent=ok?"Copied.":"Copy did not work. Select the text and copy it by hand.";});return;}
+ if(act==="download"){doDownload();return;}
+ if(act==="print"){doPrint();return;}
+ if(act==="emailall"){doEmail(fullReport(),DATA.meta.student+" | Daily practice | all progress | "+today());return;}
+ if(act==="reset"){if(!resetArmed){resetArmed=true;b.textContent="Press again to delete all my progress";b.classList.add("dark");setTimeout(function(){resetArmed=false;var rb=document.getElementById("resetBtn");if(rb){rb.textContent="Reset all my progress";rb.classList.remove("dark");}},6000);}else{resetArmed=false;S=fresh();forceDay=null;goOn=false;save();render();}return;}
+ if(i>=N)return;
+ ds=dstate(i);d=DATA.days[i];
+ if(act==="email"){doEmail(dayReport(i),DATA.meta.student+" | Day "+(i+1)+" | "+today());return;}
+ if(act==="finish"){finishDay(i);return;}
+ if(act==="checkl"){key="l"+n;if(ds.ans[key]==null){setFb(key,"info","Choose an answer first.");return;}var okl=ds.ans[key]===d.questions[n].a;if(ds.first[key]===undefined)ds.first[key]=okl;ds.ans[key+"c"]=okl?"ok":"no";save();setFb(key,okl?"ok":"no",okl?listenOk(i,n):listenNo(i,n));return;}
+ if(act==="checkm"){key="m"+n;var ref=drillList(i)[n],o=drillItem(ref);if(ds.ans[key]==null){setFb(key,"info","Choose an answer first.");return;}var okm=ds.ans[key]===o.it.a;if(ds.first[key]===undefined){ds.first[key]=okm;var ms=mstate(o.m.id);if(okm){ms.ok++;ms.streak++;}else{ms.err++;ms.streak=0;}}ds.ans[key+"c"]=okm?"ok":"no";save();setFb(key,okm?"ok":"no",okm?drillOk(ref):drillNo(ref));if(okm){var qt=document.getElementById("qt_"+key);if(qt)qt.innerHTML=gapText(o.it.q,o.it.opts[o.it.a]);}return;}
+ if(act==="checkd"){key="d"+n;var inp=document.getElementById("t"+i+"_"+key);ds.ans[key]=inp.value;if(!inp.value.trim()){setFb(key,"info","Write the sentence first.");return;}var okd=norm(inp.value)===norm(d.dictation[n].t);if(ds.first[key]===undefined)ds.first[key]=okd;ds.ans[key+"c"]=okd?"ok":"no";save();var tmp=document.createElement("div");tmp.innerHTML=dictFb(i,n);var nf=tmp.firstChild,of=document.getElementById("fb_"+key);of.className=nf.className;of.innerHTML=nf.innerHTML;return;}
+ if(act==="checkp"){var missing=d.pairs.some(function(p,x){return !ds.ans["p"+x];});if(missing){setFb("p","info","Choose a partner for each word first.");return;}var wrong=0;d.pairs.forEach(function(p,x){var k="p"+x,okp=ds.ans[k]===p[1];if(ds.first[k]===undefined)ds.first[k]=okp;ds.ans[k+"c"]=okp?"ok":"no";if(!okp)wrong++;var el=document.getElementById("pr"+x);el.className="res "+(okp?"ok":"no");el.textContent=okp?"✓":"✗";el.setAttribute("aria-label",okp?"right":"wrong");});save();setFb("p",wrong?"no":"ok",wrong?wrong+" to change. Try again, then press Check.":"All 5 are right.");return;}
+});
+function render(){
+ var tab=(location.hash||"#today").slice(1);if(["today","days","progress","adapts","version"].indexOf(tab)<0)tab="today";
+ document.querySelectorAll("nav.tabs a").forEach(function(a){if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ resetArmed=false;if(tab!=="today")shownDay=null;
+ view.innerHTML=tab==="days"?viewDays():tab==="progress"?viewProgress():tab==="adapts"?viewAdapts():tab==="version"?viewVersion():viewToday();
+}
+window.addEventListener("hashchange",function(){render();window.scrollTo(0,0);var m=document.getElementById("main");if(m)m.focus({preventScroll:true});});
+document.getElementById("hdrName").textContent=DATA.meta.student;
+document.getElementById("hdrKicker").textContent="Fluency Blocks · Daily practice · Level "+DATA.profile.level+" · Version "+DATA.meta.version+" · "+DATA.meta.date;
+document.getElementById("hdrGoal").innerHTML="<p><strong>Your goal.</strong> "+esc(DATA.profile.goal)+"</p><p>"+esc(DATA.profile.plan)+"</p>"+fr(esc(DATA.profile.goalFr));
+document.getElementById("foot").textContent=DATA.meta.footer;
+if(hasTTS){try{window.speechSynthesis.getVoices();}catch(e){}}
+render();
+})();
+</script>
+</body>
+</html>
